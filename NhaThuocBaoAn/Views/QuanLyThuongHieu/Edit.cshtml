@@ -1,0 +1,46 @@
+﻿@model NhaThuocBaoAn.Models.ThuongHieu
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@using (Html.BeginForm("Edit", "QuanLyThuongHieu", FormMethod.Post,
+        new { enctype = "multipart/form-data" }))
+{
+    <input type="hidden" name="id" value="@Model.id" />
+    <input type="hidden" name="logo_cu" value="@Model.loGo" />
+
+    <label>Ten thuong hieu</label>
+    <input type="text" name="ten_thuong_hieu" value="@Model.tenThuongHieu" />
+
+    <label>Logo:</label>
+    <br />
+
+
+    if (!string.IsNullOrEmpty(Model.loGo))
+    {
+        <img id="preview" class="img-rounded" width="180" height="200"
+             src="/Image/ThuongHieu/@Model.loGo" />
+    }
+    else
+    {
+        <img id="preview" class="img-rounded" width="180" height="200"
+             src="@Url.Content("~/Image/ThuongHieu/no-image.jpg")" />
+    }
+
+    <p>
+        <label for="ufile" style="cursor: pointer; color: blue;">Chon file anh moi</label>
+    </p>
+    <input name="logo_moi" id="ufile" type="file"
+           style="display: none;"
+           onchange="loadFile(event, 'preview')" />
+
+    <button type="submit" name="option" value="luu">Luu</button>
+    <button type="submit" name="option" value="huy">Huy</button>
+}
+
+<script>
+    function loadFile(event, previewId) {
+        var image = document.getElementById(previewId);
+        image.src = URL.createObjectURL(event.target.files[0]);
+    }
+</script>

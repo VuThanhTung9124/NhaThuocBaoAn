@@ -1,0 +1,869 @@
+﻿@model List<NhaThuocBaoAn.Models.SanPham>
+@{
+
+
+
+    var data_loaiSanPham = ViewBag.LoaiSanPham as List<NhaThuocBaoAn.Models.LoaiSanPham>;
+    var data_thuongHieu = ViewBag.DanhSachThuongHieu as List<NhaThuocBaoAn.Models.ThuongHieu>;
+    var data_sanPhamBanChay = ViewBag.SanPhamBanChay as List<NhaThuocBaoAn.Models.SanPham>;
+    Layout = null;
+}
+
+@*Loc san pham theo Loai san pham*@
+@*<form action="/SanPhams/LoaiSanPham" method="get">
+
+        <select name="locLoaiSanPham" onchange="this.form.submit()">
+            <option value="">-- Chọn loại sản phẩm --</option>
+            @foreach (var item_loaiSanPham in data_loaiSanPham)
+            {
+                <option value="@item_loaiSanPham.id">@item_loaiSanPham.tenLoai</option>
+            }
+        </select>
+    </form>*@
+
+
+
+
+
+
+<!DOCTYPE html>
+
+<html lang="vi">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Nhà thuốc Bảo An - Chăm sóc sức khỏe gia đình</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap"
+          rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+          rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+          rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#1152d4",
+                        "navy-dark": "#0a2e7a",
+                        "sky-blue": "#e0f2fe",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101622",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+</head>
+
+<body class="font-display text-slate-900 dark:text-slate-100">
+    <div class="relative flex h-auto min-h-screen w-full flex-col group/design-root">
+        <!-- Top Navigation Bar -->
+
+        <header class="sticky top-0 z-50 w-full bg-white dark:bg-background-dark border-b border-slate-200 dark:border-slate-800 px-4 md:px-10 lg:px-40 py-3 shadow-sm">
+            <div class="max-w-[1280px] mx-auto flex items-center justify-between gap-4 md:gap-8">
+                <!-- Logo & Branding -->
+                <a class="flex items-center gap-3 shrink-0 group" href="/">
+                    <div class="size-20 rounded-2xl overflow-hidden transform group-hover:scale-105 transition-all">
+                        <img src="@Url.Content("~/Image/Logo/logo.png")"
+                             alt="Nhà thuốc Bảo An"
+                             class="w-full h-full object-cover" />
+                    </div>
+                    <div class="flex-col hidden sm:flex">
+                        <span class="text-[9px] text-slate-400 font-extrabold uppercase tracking-[0.3em]">Nhà thuốc</span>
+                        <h1 class="text-primary text-2xl font-black leading-none tracking-tight"
+                            style="font-family: 'Playfair Display', Georgia, serif; letter-spacing: -0.02em;">
+                            Bảo An
+                        </h1>
+                    </div>
+                </a>
+                <form action="/SanPhams/TimKiem" method="get" class="flex-1 max-w-2xl">
+                    <div class="relative group">
+                        <div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-slate-400">
+                            <span class="material-symbols-outlined text-xl">search</span>
+                        </div>
+                        <input type="text"
+                               name="timKiemSanPham"
+                               value="@ViewBag.TenSanPhamTimKiem"
+                               onchange="this.form.submit()"
+                               placeholder="Tìm tên thuốc, thực phẩm chức năng, thiết bị y tế..."
+                               class="block w-full p-2.5 pl-10 text-sm text-slate-900 border border-slate-200 rounded-xl bg-slate-50 focus:ring-primary focus:border-primary dark:bg-slate-800 dark:border-slate-700 dark:placeholder-slate-400 dark:text-white" />
+                    </div>
+                </form>
+                <!-- Action Icons -->
+                <div class="flex items-center gap-4 md:gap-6 shrink-0">
+                    <!-- Notification -->
+                    <form method="get" action="/SanPhams/DanhChoKhachHang">
+                        <button type="submit" name="option" value="thong_bao" class="relative p-2 text-slate-500 hover:text-primary transition-colors">
+                            <span class="material-symbols-outlined text-2xl">notifications</span>
+                            <span class="absolute top-1 right-1.5 size-4 bg-red-500 text-white text-[10px] font-bold rounded-full flex items-center justify-center border-2 border-white">2</span>
+                        </button>
+                    </form>
+
+                    <!-- User Profile -->
+                    @{
+                        if (Session["UserID"] == null)
+                        {
+                            <!-- Order -->
+                            <a href="/NguoiDungs/DangNhap" class="relative p-2 text-slate-500 hover:text-primary transition-colors">
+                                <span class="material-symbols-outlined text-2xl">package_2</span>
+                                <span class="absolute top-1 right-1.5 size-4 bg-red-500 text-white text-[10px] font-bold rounded-full flex items-center justify-center border-2 border-white">0</span>
+                            </a>
+                            <!-- Cart -->
+                            <a href="/NguoiDungs/DangNhap" class="relative p-2 text-slate-500 hover:text-primary transition-colors">
+                                <span class="material-symbols-outlined text-2xl">shopping_cart</span>
+                                <span class="absolute top-1 right-1.5 size-4 bg-red-500 text-white text-[10px] font-bold rounded-full flex items-center justify-center border-2 border-white">0</span>
+                            </a>
+                            <a href="/NguoiDungs/DangNhap" class="flex items-center gap-3 pl-2 border-l border-slate-200 dark:border-slate-800">
+                                <div class="hidden lg:flex flex-col items-end">
+                                    <span class="text-[10px] text-slate-400 font-semibold uppercase tracking-wider">
+                                        Thành
+                                        viên
+                                    </span>
+                                    <span class="text-sm font-bold text-slate-700 dark:text-slate-200">
+                                        Đăng nhập ngay
+                                    </span>
+                                </div>
+                                <div class="size-10 rounded-full bg-primary/10 flex items-center justify-center text-primary cursor-pointer hover:bg-primary hover:text-white transition-all">
+                                    <span class="material-symbols-outlined text-2xl">account_circle</span>
+                                </div>
+                            </a>
+                        }
+                        else
+                        {
+                            <!-- Order -->
+                            <a href="/DonHangs/XemDonHang" class="relative p-2 text-slate-500 hover:text-primary transition-colors">
+                                <span class="material-symbols-outlined text-2xl">package_2</span>
+                                <span class="absolute top-1 right-1.5 size-4 bg-red-500 text-white text-[10px] font-bold rounded-full flex items-center justify-center border-2 border-white">@Session["SoLuongDonHang"]</span>
+                            </a>
+                            <!-- Cart -->
+                            <a href="/GioHangs/ThemGioHang" class="relative p-2 text-slate-500 hover:text-primary transition-colors">
+                                <span class="material-symbols-outlined text-2xl">shopping_cart</span>
+                                <span class="absolute top-1 right-1.5 size-4 bg-red-500 text-white text-[10px] font-bold rounded-full flex items-center justify-center border-2 border-white">@Session["SoLuongGioHang"]</span>
+                            </a>
+                            <a href="/NguoiDungs/DangNhap" class="flex items-center gap-3 pl-2 border-l border-slate-200 dark:border-slate-800">
+                                <div class="hidden lg:flex flex-col items-end">
+                                    <span class="text-[10px] text-slate-400 font-semibold uppercase tracking-wider">
+                                        Thành
+                                        viên
+                                    </span>
+                                    <span class="text-sm font-bold text-slate-700 dark:text-slate-200">
+                                        Xin chào, @Session["UserName"]
+                                    </span>
+                                </div>
+                                <div class="size-10 rounded-full bg-primary/10 flex items-center justify-center text-primary cursor-pointer hover:bg-primary hover:text-white transition-all">
+                                    <span class="material-symbols-outlined text-2xl">account_circle</span>
+                                </div>
+                            </a>
+                        }
+                    }
+
+
+                </div>
+            </div>
+            <!-- Secondary Nav -->
+            <nav class="hidden md:flex items-center justify-center gap-8 mt-3 py-2 border-t border-slate-100 dark:border-slate-800">
+                <a class="text-sm font-semibold text-primary hover:opacity-80 transition-opacity" href="#">Sản phẩm</a>
+                <a class="text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-primary transition-colors"
+                   href="#">Khuyến mãi</a>
+                <a class="text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-primary transition-colors"
+                   href="#">Cẩm nang sức khỏe</a>
+                <a class="text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-primary transition-colors"
+                   href="#">Hệ thống nhà thuốc</a>
+                <a class="text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-primary transition-colors"
+                   href="#">Liên hệ</a>
+            </nav>
+            <!-- Badge xác thực -->
+            <div class="w-full bg-emerald-50 border-t border-emerald-200">
+                <div class="max-w-[1280px] mx-auto px-4 md:px-10 lg:px-40 py-2 flex items-center justify-center gap-2 text-emerald-700 text-xs">
+                    <span class="material-symbols-outlined text-base">verified</span>
+                    Nhà thuốc đạt chuẩn GPP - Được cấp phép bởi Bộ Y tế - Dược sĩ phụ trách chuyên môn
+                </div>
+            </div>
+        </header>
+
+        <main class="flex-1 max-w-[1280px] mx-auto w-full px-4 md:px-10 lg:px-40 py-6 space-y-12">
+            <!-- Hero Section -->
+            <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                <div class="lg:col-span-8 relative rounded-2xl overflow-hidden aspect-[21/9] bg-gradient-to-r from-navy-dark to-primary flex items-center px-12"
+                     data-alt="Modern medical banner with pharmacists and healthcare equipment">
+                    <div class="relative z-10 max-w-md">
+                        <h2 class="text-white text-4xl md:text-5xl font-black leading-tight mb-4">
+                            Chăm sóc sức khỏe gia
+                            đình
+                        </h2>
+                        <p class="text-sky-blue/90 text-lg mb-8">
+                            Cam kết dược phẩm chính hãng 100%, dược sĩ chuyên môn
+                            tư vấn tận tâm 24/7.
+                        </p>
+                        <div class="flex gap-4">
+                            <button class="bg-white text-primary px-8 py-3 rounded-xl font-bold hover:bg-sky-blue transition-all">
+                                Mua
+                                ngay
+                            </button>
+                            <button class="border-2 border-white/30 text-white px-8 py-3 rounded-xl font-bold hover:bg-white/10 backdrop-blur-sm transition-all">
+                                Tư
+                                vấn miễn phí
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="lg:col-span-4 grid grid-rows-2 gap-4">
+                    <div class="bg-sky-blue dark:bg-primary/20 p-6 rounded-2xl flex flex-col justify-center border border-primary/10">
+                        <span class="text-primary font-bold text-xs uppercase tracking-widest mb-2">
+                            Ưu đãi tháng
+                            10
+                        </span>
+                        <h3 class="text-navy-dark dark:text-sky-blue text-xl font-bold leading-tight">
+                            Giảm ngay 20% cho
+                            đơn hàng đầu tiên
+                        </h3>
+                    </div>
+                    <div class="bg-navy-dark p-6 rounded-2xl flex flex-col justify-center border border-white/10 relative overflow-hidden"
+                         data-alt="Blue abstract pattern for promo banner">
+                        <h3 class="text-white text-xl font-bold leading-tight">Giao hàng hỏa tốc trong 2h</h3>
+                        <p class="text-white/60 text-sm mt-2">Áp dụng cho khu vực nội thành.</p>
+                    </div>
+                </div>
+            </section>
+            <!-- Trust Markers -->
+            <section class="grid grid-cols-2 lg:grid-cols-4 gap-4 py-2">
+                <form method="get" action="/SanPhams/DanhChoKhachHang" class="contents">
+
+                    <!-- Liên hệ -->
+                    <button type="submit" name="option" value="lien_he" class="w-full text-left">
+                        <div class="flex items-center gap-4 p-4 bg-blue-50 rounded-2xl border hover:shadow-md transition-shadow">
+                            <div class="size-12 rounded-xl bg-white flex items-center justify-center shadow-sm overflow-hidden">
+                                <img src="https://production-cdn.pharmacity.io/digital/186x186/plain/e-com/images/icon/20260121070458-0-1.png"
+                                     class="w-full h-full object-contain p-1" />
+                            </div>
+                            <span class="font-bold text-sm">Dược sĩ tư vấn</span>
+                        </div>
+                    </button>
+
+                    <!-- Tư vấn -->
+                    <a href="@Url.Action("Index", "HoSoSucKhoe")" class="block">
+                        <div class="flex items-center gap-4 p-4 bg-emerald-50 rounded-2xl border hover:shadow-md transition-shadow">
+                            <div class="size-12 rounded-xl bg-white flex items-center justify-center shadow-sm overflow-hidden">
+                                <img src="https://production-cdn.pharmacity.io/digital/62x62/plain/e-com/images/icon/20260121071907-0-99.png"
+                                     class="w-full h-full object-contain p-1" />
+                            </div>
+                            <span class="font-bold text-sm">Hồ sơ sức khỏe</span>
+                        </div>
+                     </a>
+
+                        <!-- Tra cứu -->
+                        <button type="submit" name="option" value="tra_cuu" class="w-full text-left">
+                            <div class="flex items-center gap-4 p-4 bg-amber-50 rounded-2xl border hover:shadow-md transition-shadow">
+                                <div class="size-12 rounded-xl bg-white flex items-center justify-center shadow-sm overflow-hidden">
+                                    <img src="https://production-cdn.pharmacity.io/digital/186x186/plain/e-com/images/icon/20260121072255-0-102.png"
+                                         class="w-full h-full object-contain p-1" />
+                                </div>
+                                <span class="font-bold text-sm">Tra cứu bệnh</span>
+                            </div>
+                        </button>
+
+                        <!-- Chi tiêu -->
+                        <button type="submit" name="option" value="chi_tieu" class="w-full text-left">
+                            <div class="flex items-center gap-4 p-4 bg-purple-50 rounded-2xl border hover:shadow-md transition-shadow">
+                                <div class="size-12 rounded-xl bg-white flex items-center justify-center shadow-sm overflow-hidden">
+                                    <img src="https://production-cdn.pharmacity.io/digital/186x186/plain/e-com/images/icon/20260121072148-0-101.png"
+                                         class="w-full h-full object-contain p-1" />
+                                </div>
+                                <span class="font-bold text-sm">Chi tiêu sức khỏe</span>
+                            </div>
+                        </button>
+
+</form>
+            </section>
+            <!-- Categories -->
+            <section>
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-bold text-slate-900 dark:text-white">Danh mục nổi bật</h2>
+                    <div class="flex items-center gap-2">
+                        <button id="btnPrev"
+                                class="size-9 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center hover:bg-primary hover:text-white hover:border-primary transition-all">
+                            <span class="material-symbols-outlined text-sm">chevron_left</span>
+                        </button>
+                        <button id="btnNext"
+                                class="size-9 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center hover:bg-primary hover:text-white hover:border-primary transition-all">
+                            <span class="material-symbols-outlined text-sm">chevron_right</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Slider wrapper -->
+                <form action="/SanPhams/LocSanPham" method="post" id="formDanhMuc">
+                    <div class="overflow-hidden">
+                        <div id="categorySlider" class="flex transition-transform duration-500 ease-in-out">
+
+                            <!-- Trang 1 — 5 danh mục -->
+                            <div class="grid grid-cols-2 sm:grid-cols-5 gap-4 min-w-full items-stretch">
+                                <label class="cursor-pointer group h-full">
+                                    <input type="radio" name="chonDanhMuc" value="0" class="hidden peer" onchange="document.getElementById('formDanhMuc').submit()" />
+                                    <div class="flex flex-col items-center justify-center p-6 bg-white dark:bg-slate-800 rounded-2xl border border-slate-100 dark:border-slate-700 hover:shadow-lg hover:border-primary transition-all h-full min-h-[140px]">
+                                        <div class="size-14 bg-sky-blue dark:bg-primary/20 rounded-full flex items-center justify-center text-primary mb-4 group-hover:scale-110 transition-transform">
+                                            <span class="material-symbols-outlined text-3xl">apps</span>
+                                        </div>
+                                        <h3 class="text-sm font-bold text-center">Tất cả</h3>
+                                    </div>
+                                </label>
+
+                                <label class="cursor-pointer group h-full">
+                                    <input type="radio" name="chonDanhMuc" value="1" class="hidden peer" onchange="document.getElementById('formDanhMuc').submit()" />
+                                    <div class="flex flex-col items-center justify-center p-6 bg-white dark:bg-slate-800 rounded-2xl border border-slate-100 dark:border-slate-700 hover:shadow-lg hover:border-primary transition-all h-full min-h-[140px]">
+                                        <div class="size-14 bg-sky-blue dark:bg-primary/20 rounded-full flex items-center justify-center text-primary mb-4 group-hover:scale-110 transition-transform">
+                                            <span class="material-symbols-outlined text-3xl">pill</span>
+                                        </div>
+                                        <h3 class="text-sm font-bold text-center">Thuốc</h3>
+                                    </div>
+                                </label>
+
+                                <label class="cursor-pointer group h-full">
+                                    <input type="radio" name="chonDanhMuc" value="2" class="hidden peer" onchange="document.getElementById('formDanhMuc').submit()" />
+                                    <div class="flex flex-col items-center justify-center p-6 bg-white dark:bg-slate-800 rounded-2xl border border-slate-100 dark:border-slate-700 hover:shadow-lg hover:border-primary transition-all h-full min-h-[140px]">
+                                        <div class="size-14 bg-sky-blue dark:bg-primary/20 rounded-full flex items-center justify-center text-primary mb-4 group-hover:scale-110 transition-transform">
+                                            <span class="material-symbols-outlined text-3xl">ecg_heart</span>
+                                        </div>
+                                        <h3 class="text-sm font-bold text-center">Thực phẩm chức năng</h3>
+                                    </div>
+                                </label>
+
+                                <label class="cursor-pointer group h-full">
+                                    <input type="radio" name="chonDanhMuc" value="3" class="hidden peer" onchange="document.getElementById('formDanhMuc').submit()" />
+                                    <div class="flex flex-col items-center justify-center p-6 bg-white dark:bg-slate-800 rounded-2xl border border-slate-100 dark:border-slate-700 hover:shadow-lg hover:border-primary transition-all h-full min-h-[140px]">
+                                        <div class="size-14 bg-sky-blue dark:bg-primary/20 rounded-full flex items-center justify-center text-primary mb-4 group-hover:scale-110 transition-transform">
+                                            <span class="material-symbols-outlined text-3xl">stethoscope</span>
+                                        </div>
+                                        <h3 class="text-sm font-bold text-center">Thiết bị y tế</h3>
+                                    </div>
+                                </label>
+
+                                <label class="cursor-pointer group h-full">
+                                    <input type="radio" name="chonDanhMuc" value="4" class="hidden peer" onchange="document.getElementById('formDanhMuc').submit()" />
+                                    <div class="flex flex-col items-center justify-center p-6 bg-white dark:bg-slate-800 rounded-2xl border border-slate-100 dark:border-slate-700 hover:shadow-lg hover:border-primary transition-all h-full min-h-[140px]">
+                                        <div class="size-14 bg-sky-blue dark:bg-primary/20 rounded-full flex items-center justify-center text-primary mb-4 group-hover:scale-110 transition-transform">
+                                            <span class="material-symbols-outlined text-3xl">pregnant_woman</span>
+                                        </div>
+                                        <h3 class="text-sm font-bold text-center">Chăm sóc mẹ & bé</h3>
+                                    </div>
+                                </label>
+
+
+
+                            </div>
+
+                            <!-- Trang 2 — 4 danh mục -->
+                            <div class="grid grid-cols-2 sm:grid-cols-5 gap-4 min-w-full items-stretch">
+                                <label class="cursor-pointer group h-full">
+                                    <input type="radio" name="chonDanhMuc" value="5" class="hidden peer" onchange="document.getElementById('formDanhMuc').submit()" />
+                                    <div class="flex flex-col items-center justify-center p-6 bg-white dark:bg-slate-800 rounded-2xl border border-slate-100 dark:border-slate-700 hover:shadow-lg hover:border-primary transition-all h-full min-h-[140px]">
+                                        <div class="size-14 bg-sky-blue dark:bg-primary/20 rounded-full flex items-center justify-center text-primary mb-4 group-hover:scale-110 transition-transform">
+                                            <span class="material-symbols-outlined text-3xl">sanitizer</span>
+                                        </div>
+                                        <h3 class="text-sm font-bold text-center">Chăm sóc cá nhân</h3>
+                                    </div>
+                                </label>
+
+                                <label class="cursor-pointer group h-full">
+                                    <input type="radio" name="chonDanhMuc" value="6" class="hidden peer" onchange="document.getElementById('formDanhMuc').submit()" />
+                                    <div class="flex flex-col items-center justify-center p-6 bg-white dark:bg-slate-800 rounded-2xl border border-slate-100 dark:border-slate-700 hover:shadow-lg hover:border-primary transition-all h-full min-h-[140px]">
+                                        <div class="size-14 bg-sky-blue dark:bg-primary/20 rounded-full flex items-center justify-center text-primary mb-4 group-hover:scale-110 transition-transform">
+                                            <span class="material-symbols-outlined text-3xl">hearing</span>
+                                        </div>
+                                        <h3 class="text-sm font-bold text-center">Chăm sóc mắt tai mũi họng</h3>
+                                    </div>
+                                </label>
+
+                                <label class="cursor-pointer group h-full">
+                                    <input type="radio" name="chonDanhMuc" value="7" class="hidden peer" onchange="document.getElementById('formDanhMuc').submit()" />
+                                    <div class="flex flex-col items-center justify-center p-6 bg-white dark:bg-slate-800 rounded-2xl border border-slate-100 dark:border-slate-700 hover:shadow-lg hover:border-primary transition-all h-full min-h-[140px]">
+                                        <div class="size-14 bg-sky-blue dark:bg-primary/20 rounded-full flex items-center justify-center text-primary mb-4 group-hover:scale-110 transition-transform">
+                                            <span class="material-symbols-outlined text-3xl">dentistry</span>
+                                        </div>
+                                        <h3 class="text-sm font-bold text-center">Chăm sóc răng miệng</h3>
+                                    </div>
+                                </label>
+
+                                <label class="cursor-pointer group h-full">
+                                    <input type="radio" name="chonDanhMuc" value="8" class="hidden peer" onchange="document.getElementById('formDanhMuc').submit()" />
+                                    <div class="flex flex-col items-center justify-center p-6 bg-white dark:bg-slate-800 rounded-2xl border border-slate-100 dark:border-slate-700 hover:shadow-lg hover:border-primary transition-all h-full min-h-[140px]">
+                                        <div class="size-14 bg-sky-blue dark:bg-primary/20 rounded-full flex items-center justify-center text-primary mb-4 group-hover:scale-110 transition-transform">
+                                            <span class="material-symbols-outlined text-3xl">sports_gymnastics</span>
+                                        </div>
+                                        <h3 class="text-sm font-bold text-center">Thể thao & phục hồi</h3>
+                                    </div>
+                                </label>
+
+                                <label class="cursor-pointer group h-full">
+                                    <input type="radio" name="chonDanhMuc" value="9" class="hidden peer" onchange="document.getElementById('formDanhMuc').submit()" />
+                                    <div class="flex flex-col items-center justify-center p-6 bg-white dark:bg-slate-800 rounded-2xl border border-slate-100 dark:border-slate-700 hover:shadow-lg hover:border-primary transition-all h-full min-h-[140px]">
+                                        <div class="size-14 bg-sky-blue dark:bg-primary/20 rounded-full flex items-center justify-center text-primary mb-4 group-hover:scale-110 transition-transform">
+                                            <span class="material-symbols-outlined text-3xl">face</span>
+                                        </div>
+                                        <h3 class="text-sm font-bold text-center">Dược mỹ phẩm</h3>
+                                    </div>
+                                </label>
+
+                            </div>
+
+                        </div>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Script slider danh mục -->
+            <script>
+                const slider = document.getElementById('categorySlider');
+                const btnNext = document.getElementById('btnNext');
+                const btnPrev = document.getElementById('btnPrev');
+                const total = 2; // tổng số trang
+                let current = 0;
+
+                btnNext.addEventListener('click', () => {
+                    if (current < total - 1) current++;
+                    else current = 0; // vòng lại trang đầu
+                    slider.style.transform = `translateX(-${current * 100}%)`;
+                });
+
+                btnPrev.addEventListener('click', () => {
+                    if (current > 0) current--;
+                    else current = total - 1; // vòng lại trang cuối
+                    slider.style.transform = `translateX(-${current * 100}%)`;
+                });
+            </script>
+            <!-- Featured Products -->
+            <!-- Sản phẩm phù hợp với thời tiết -->
+            <section id="section-thoitiet">
+                <!-- HEADER -->
+                <div class="flex justify-between items-center mb-2">
+                    <h2 class="text-2xl font-bold text-slate-900 dark:text-white">
+                        Sản phẩm phù hợp với thời tiết
+                    </h2>
+
+                    <a href="/SanPhams/XemSanPham"
+                       class="text-primary font-semibold text-sm hover:underline flex items-center gap-1 shrink-0">
+                        Xem tất cả
+                        <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                    </a>
+                </div>
+
+                <!-- Thông tin thời tiết -->
+                <div id="weather-info" class="mb-3 flex flex-wrap items-center gap-3 text-sm text-slate-500">
+                    <span class="inline-flex items-center gap-1">
+                        <span class="material-symbols-outlined text-base text-primary">hourglass_top</span>
+                        Đang tải thông tin thời tiết...
+                    </span>
+                </div>
+
+                <!-- Banner lời khuyên + cảnh báo -->
+                <div id="weather-advice" class="hidden mb-6 space-y-3">
+
+                    <!-- Lời khuyên -->
+                    <div class="p-4 rounded-2xl bg-sky-blue dark:bg-primary/10 border border-primary/20 flex items-start gap-3">
+                        <span class="material-symbols-outlined text-primary text-2xl shrink-0 mt-0.5">
+                            health_and_safety
+                        </span>
+                        <div>
+                            <p id="advice-mam-benh" class="text-xs font-bold text-primary uppercase tracking-wide mb-1"></p>
+                            <p id="advice-text" class="text-sm text-slate-700 dark:text-slate-200"></p>
+                        </div>
+                    </div>
+
+                    <!-- ⚠️ Cảnh báo -->
+                    <div class="p-3 rounded-xl bg-yellow-50 border border-yellow-300 flex items-start gap-2">
+                        <span class="material-symbols-outlined text-yellow-600 text-lg mt-0.5">
+                            warning
+                        </span>
+                        <p class="text-xs text-yellow-800 leading-relaxed">
+                            Khuyến nghị chỉ mang tính tham khảo. Việc sử dụng thuốc cần có sự tư vấn của dược sĩ hoặc bác sĩ chuyên môn.
+                        </p>
+                    </div>
+
+                </div>
+
+
+
+
+                <!-- Danh sách sản phẩm -->
+                <div id="weather-products" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Skeleton loading x8 -->
+                    @for (int i = 0; i < 8; i++)
+                    {
+                        <div class="bg-white dark:bg-slate-800 p-4 rounded-2xl border border-slate-100 dark:border-slate-700 animate-pulse">
+                            <div class="aspect-square bg-slate-200 dark:bg-slate-700 rounded-xl mb-4"></div>
+                            <div class="h-3 bg-slate-200 dark:bg-slate-700 rounded w-1/3 mb-2"></div>
+                            <div class="h-4 bg-slate-200 dark:bg-slate-700 rounded w-full mb-1"></div>
+                            <div class="h-4 bg-slate-200 dark:bg-slate-700 rounded w-2/3 mb-4"></div>
+                            <div class="h-10 bg-slate-200 dark:bg-slate-700 rounded-xl"></div>
+                        </div>
+                    }
+                </div>
+            </section>
+
+            <script>
+                (function () {
+                    fetch('/SanPhams/LayThongTinThoiTiet')
+                        .then(function (r) { return r.json(); })
+                        .then(function (d) {
+                            if (!d.success) {
+                                document.getElementById('weather-info').innerHTML =
+                                    '<span class="text-red-400">Không lấy được thông tin thời tiết.</span>';
+                                return;
+                            }
+
+                            // --- Cập nhật dòng thời tiết ---
+                            document.getElementById('weather-info').innerHTML =
+                                '<span class="inline-flex items-center gap-1 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-3 py-1 rounded-full">' +
+                                '<span class="material-symbols-outlined text-base text-amber-500">thermostat</span>' +
+                                '<strong>' + d.nhietDo.toFixed(1) + '°C</strong>' +
+                                '</span>' +
+                                '<span class="inline-flex items-center gap-1 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-3 py-1 rounded-full">' +
+                                '<span class="material-symbols-outlined text-base text-blue-400">water_drop</span>' +
+                                '<strong>' + d.doAm + '%</strong>' +
+                                '</span>' +
+                                '<span class="capitalize text-slate-500">' + d.moTa + '</span>';
+
+                            // --- Hiển thị lời khuyên AI ---
+                            if (d.loiKhuyen) {
+                                document.getElementById('advice-mam-benh').textContent = d.mamBenh;
+                                document.getElementById('advice-text').textContent = d.loiKhuyen;
+                                document.getElementById('weather-advice').classList.remove('hidden');
+                            }
+
+                            // --- Render sản phẩm ---
+                            var container = document.getElementById('weather-products');
+                            if (!d.sanPhams || d.sanPhams.length === 0) {
+                                container.innerHTML =
+                                    '<p class="col-span-4 text-center text-slate-400 py-10">Không tìm thấy sản phẩm phù hợp.</p>';
+                                return;
+                            }
+
+                            container.innerHTML = d.sanPhams.map(function (sp) {
+                                var anhSrc = sp.anh
+                                    ? '/Image/SanPham/' + sp.anh
+                                    : 'https://placeholder.pics/svg/300';
+                                var gia = sp.gia ? Number(sp.gia).toLocaleString('vi-VN') : '0';
+                                var giaCu = sp.gia ? Math.round(sp.gia * 1.15).toLocaleString('vi-VN') : '0';
+
+                                return '<div class="bg-white dark:bg-slate-800 p-4 rounded-2xl border border-slate-100 dark:border-slate-700 flex flex-col hover:shadow-xl transition-shadow relative">' +
+                                    '<div class="absolute top-4 left-4 z-10 bg-red-500 text-white text-[10px] font-bold px-2 py-1 rounded uppercase">Phù hợp</div>' +
+                                    '<a href="/SanPhams/XemChiTiet?id=' + sp.id + '" class="aspect-square bg-slate-100 dark:bg-slate-900 rounded-xl mb-4 overflow-hidden block">' +
+                                    '<img class="w-full h-full object-contain mix-blend-multiply dark:mix-blend-normal" src="' + anhSrc + '" alt="' + sp.ten + '" />' +
+                                    '</a>' +
+                                    '<p class="text-xs text-slate-500 mb-1">' + (sp.loai || '') + '</p>' +
+                                    '<h3 class="text-sm font-bold line-clamp-2 mb-2 min-h-[40px]">' + sp.ten + '</h3>' +
+                                    '<div class="mt-auto">' +
+                                    '<div class="flex items-baseline gap-2 mb-3">' +
+                                    '<span class="text-primary text-lg font-bold">' + gia + 'đ</span>' +
+                                    '<span class="text-slate-400 text-xs line-through">' + giaCu + 'đ</span>' +
+                                    '</div>' +
+                                    '<a href="/SanPhams/XemChiTiet?id=' + sp.id + '" class="w-full bg-primary text-white py-2.5 rounded-xl text-sm font-bold hover:bg-navy-dark transition-colors flex items-center justify-center gap-2">' +
+                                    '<span class="material-symbols-outlined text-lg">add_shopping_cart</span> Thêm vào giỏ' +
+                                    '</a>' +
+                                    '</div>' +
+                                    '</div>';
+                            }).join('');
+                        })
+                        .catch(function () {
+                            document.getElementById('weather-info').innerHTML =
+                                '<span class="text-red-400">Lỗi kết nối thời tiết.</span>';
+                        });
+                })();
+            </script>
+            <!-- Featured Products -->
+            <section>
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-bold text-slate-900 dark:text-white">Sản phẩm bán chạy</h2>
+                    <div class="flex gap-2">
+                        <a href="/SanPhams/XemSanPham"
+                           class="flex items-center gap-2 px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-primary hover:text-white hover:border-primary transition-all">
+                            Xem tất cả
+                            <span class="material-symbols-outlined text-base">arrow_forward</span>
+                        </a>
+                    </div>
+                </div>
+
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    @foreach (var item_sanPhamBanChay in data_sanPhamBanChay)
+                    {
+
+                        var anh_banChay = item_sanPhamBanChay.HinhAnhs.FirstOrDefault();
+
+                        <div class="bg-white dark:bg-slate-800 p-4 rounded-2xl border border-slate-100 dark:border-slate-700 flex flex-col hover:shadow-xl transition-shadow relative">
+                            <div class="absolute top-4 left-4 z-10 bg-red-500 text-white text-[10px] font-bold px-2 py-1 rounded uppercase">
+                                -15%
+                            </div>
+                            <div class="aspect-square bg-slate-100 dark:bg-slate-900 rounded-xl mb-4 overflow-hidden">
+                                @if (anh_banChay != null)
+                                {
+                                    <img class="w-full h-full object-contain mix-blend-multiply dark:mix-blend-normal"
+                                         alt="@item_sanPhamBanChay.tenSanPham"
+                                         src="@Url.Content("~/Image/SanPham/" + anh_banChay.duongDan)" />
+                                }
+                                else
+                                {
+                                    <div class="w-full h-full flex items-center justify-center text-slate-300">
+                                        <span class="material-symbols-outlined text-4xl">image_not_supported</span>
+                                    </div>
+                                }
+                            </div>
+                            <p class="text-xs text-slate-500 mb-1">@item_sanPhamBanChay.LoaiSanPham.tenLoai</p>
+                            <h3 class="text-sm font-bold line-clamp-2 mb-2 min-h-[40px]">
+                                @item_sanPhamBanChay.tenSanPham
+                            </h3>
+                            <div class="mt-auto">
+                                <div class="flex items-baseline gap-2 mb-3">
+                                    <span class="text-primary text-lg font-bold">@($"{item_sanPhamBanChay.giaCoBan:N0}".Replace(",", "."))đ</span>
+                                    <span class="text-slate-400 text-xs line-through">@($"{item_sanPhamBanChay.giaCoBan * 1.5m:N0}".Replace(",", "."))đ</span>
+                                </div>
+                                <a href="/SanPhams/XemChiTiet?id=@item_sanPhamBanChay.id"
+                                   class="w-full bg-primary text-white py-2.5 rounded-xl text-sm font-bold hover:bg-navy-dark transition-colors flex items-center justify-center gap-2">
+                                    <span class="material-symbols-outlined text-lg">add_shopping_cart</span>
+                                    Thêm vào giỏ
+                                </a>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </section>
+            <!-- Featured Products -->
+            <section>
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-bold text-slate-900 dark:text-white">Sản phẩm bán chạy</h2>
+                    <div class="flex gap-2">
+                        <button class="size-10 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center hover:bg-primary hover:text-white transition-colors">
+                            <span class="material-symbols-outlined">chevron_left</span>
+                        </button>
+                        <button class="size-10 rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center hover:bg-primary hover:text-white transition-colors">
+                            <span class="material-symbols-outlined">chevron_right</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Product Card 1 -->
+                    <div class="bg-white dark:bg-slate-800 p-4 rounded-2xl border border-slate-100 dark:border-slate-700 flex flex-col hover:shadow-xl transition-shadow relative">
+                        <div class="absolute top-4 left-4 z-10 bg-red-500 text-white text-[10px] font-bold px-2 py-1 rounded uppercase">
+                            -15%
+                        </div>
+                        <div class="aspect-square bg-slate-100 dark:bg-slate-900 rounded-xl mb-4 overflow-hidden"
+                             data-alt="Bottle of Blackmores Fish Oil 1000mg">
+                            <div class="w-full h-full bg-[url('https://placeholder.pics/svg/300')] bg-cover bg-center">
+                            </div>
+                        </div>
+                        <p class="text-xs text-slate-500 mb-1">Blackmores</p>
+                        <h3 class="text-sm font-bold line-clamp-2 mb-2 min-h-[40px]">
+                            Dầu cá Blackmores Fish Oil 1000mg -
+                            400 Viên
+                        </h3>
+                        <div class="mt-auto">
+                            <div class="flex items-baseline gap-2 mb-3">
+                                <span class="text-primary text-lg font-bold">545.000đ</span>
+                                <span class="text-slate-400 text-xs line-through">640.000đ</span>
+                            </div>
+                            <button class="w-full bg-primary text-white py-2.5 rounded-xl text-sm font-bold hover:bg-navy-dark transition-colors flex items-center justify-center gap-2">
+                                <span class="material-symbols-outlined text-lg">add_shopping_cart</span>
+                                Thêm vào giỏ
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- Featured Brands -->
+            <section class="bg-white dark:bg-slate-800/50 rounded-3xl p-10 border border-slate-100 dark:border-slate-700">
+                <h2 class="text-xl font-bold text-center mb-8">Thương hiệu đồng hành</h2>
+                <div class="grid grid-cols-4 gap-8">
+                    @foreach (var item_thuongHieu in data_thuongHieu)
+                    {
+                        <form action="/SanPhams/LocSanPham" method="post">
+                            <input type="hidden" name="id" value="@item_thuongHieu.id" />
+                            <button type="submit" class="flex flex-col items-center gap-3 group transition-all">
+                                @if (!string.IsNullOrEmpty(item_thuongHieu.loGo))
+                                {
+                                    <img src="@Url.Content("~/Image/ThuongHieu/" + item_thuongHieu.loGo)"
+                                         alt="@item_thuongHieu.tenThuongHieu"
+                                         class="h-20 object-contain transition-all group-hover:scale-110" />
+                                }
+                                <span class="font-bold text-base text-slate-600 dark:text-slate-300 group-hover:text-primary transition-colors text-center">
+                                    @item_thuongHieu.tenThuongHieu
+                                </span>
+                            </button>
+                        </form>
+                    }
+                </div>
+            </section>
+            <!-- Health Advice (Blog) -->
+            <section>
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-bold text-slate-900 dark:text-white">Cẩm nang sức khỏe</h2>
+                    <a class="text-primary font-semibold text-sm hover:underline" href="#">Xem tất cả bài viết</a>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+                    <!-- Bài 1 -->
+                    <div class="group cursor-pointer">
+                        <div class="aspect-[16/10] rounded-2xl mb-4 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1555252333-9f8e92e65df9?w=600&q=80"
+                                 alt="Chăm sóc mẹ và bé"
+                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                        </div>
+                        <p class="text-xs text-primary font-bold uppercase tracking-wider mb-2">Chăm sóc mẹ & bé</p>
+                        <h3 class="text-lg font-bold leading-tight group-hover:text-primary transition-colors">
+                            7 bí quyết tăng sức đề kháng cho bé vào mùa giao mùa
+                        </h3>
+                        <p class="text-slate-500 text-sm mt-2 line-clamp-2">
+                            Tìm hiểu cách bổ sung vitamin và dinh dưỡng đúng cách giúp bé khỏe mạnh hơn khi thời tiết thay đổi...
+                        </p>
+                    </div>
+
+                    <!-- Bài 2 -->
+                    <div class="group cursor-pointer">
+                        <div class="aspect-[16/10] rounded-2xl mb-4 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=600&q=80"
+                                 alt="Vitamin C"
+                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                        </div>
+                        <p class="text-xs text-primary font-bold uppercase tracking-wider mb-2">Kiến thức dược phẩm</p>
+                        <h3 class="text-lg font-bold leading-tight group-hover:text-primary transition-colors">
+                            Khi nào nên bổ sung Vitamin C và dùng bao nhiêu là đủ?
+                        </h3>
+                        <p class="text-slate-500 text-sm mt-2 line-clamp-2">
+                            Lạm dụng Vitamin C có thể gây ra nhiều tác dụng phụ. Dưới đây là tư vấn từ dược sĩ Bảo An...
+                        </p>
+                    </div>
+
+                    <!-- Bài 3 -->
+                    <div class="group cursor-pointer">
+                        <div class="aspect-[16/10] rounded-2xl mb-4 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1559757175-5700dde675bc?w=600&q=80"
+                                 alt="Sức khỏe người cao tuổi"
+                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                        </div>
+                        <p class="text-xs text-primary font-bold uppercase tracking-wider mb-2">Sức khỏe người cao tuổi</p>
+                        <h3 class="text-lg font-bold leading-tight group-hover:text-primary transition-colors">
+                            Cách kiểm soát huyết áp tại nhà hiệu quả dành cho người cao tuổi
+                        </h3>
+                        <p class="text-slate-500 text-sm mt-2 line-clamp-2">
+                            Sử dụng máy đo huyết áp đúng cách và chế độ ăn uống giúp ổn định chỉ số huyết áp mỗi ngày...
+                        </p>
+                    </div>
+
+                </div>
+            </section>
+        </main>
+        <!-- Footer -->
+        <footer class="bg-navy-dark text-white pt-16 pb-8 px-4 md:px-10 lg:px-40 mt-12">
+            <div class="max-w-[1280px] mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+
+                <!-- Thương hiệu -->
+                <div class="space-y-6">
+                    <div class="flex items-center gap-2">
+                        <div class="size-10 rounded-2xl overflow-hidden transform group-hover:scale-105 transition-all">
+                            <img src="@Url.Content("~/Image/Logo/logo.png")"
+                                 alt="Nhà thuốc Bảo An"
+                                 class="w-full h-full object-cover" />
+                        </div>
+                        <h2 class="text-xl font-extrabold tracking-tight">Bảo An</h2>
+                    </div>
+
+                    <p class="text-white text-sm leading-relaxed">
+                        Nhà thuốc Bảo An cung cấp dược phẩm chính hãng, đạt chuẩn GPP, luôn đặt an toàn sức khỏe khách hàng lên hàng đầu.
+                    </p>
+
+                    <!-- Badge uy tín -->
+                    <div class="text-xs text-green-400 flex items-center gap-2">
+                        <span class="material-symbols-outlined text-base">verified</span>
+                        Đạt chuẩn GPP - Bộ Y tế cấp phép
+                    </div>
+                </div>
+
+                <!-- Liên hệ -->
+                <div>
+                    <h3 class="text-lg font-bold mb-6">Liên hệ</h3>
+                    <ul class="space-y-4 text-white text-sm">
+                        <li class="flex gap-3">
+                            <span class="material-symbols-outlined text-primary">location_on</span>
+                            thôn Cự Trữ, xã Ninh Giang, tỉnh Ninh Bình
+                        </li>
+                        <li class="flex gap-3">
+                            <span class="material-symbols-outlined text-primary">call</span>
+                            0344888302
+                        </li>
+                        <li class="flex gap-3">
+                            <span class="material-symbols-outlined text-primary">mail</span>
+                            nhathuocbaoan@gmail.com
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Chính sách -->
+                <div>
+                    <h3 class="text-lg font-bold mb-6">Chính sách & Quy định</h3>
+                    <ul class="space-y-4 text-white text-sm">
+                        <li><a class="hover:text-primary transition-colors" href="#">Chính sách bán thuốc</a></li>
+                        <li><a class="hover:text-primary transition-colors" href="#">Chính sách tư vấn dược</a></li>
+                        <li><a class="hover:text-primary transition-colors" href="#">Chính sách vận chuyển</a></li>
+                        <li><a class="hover:text-primary transition-colors" href="#">Chính sách đổi trả</a></li>
+                        <li><a class="hover:text-primary transition-colors" href="#">Bảo mật thông tin sức khỏe</a></li>
+                    </ul>
+                </div>
+
+                <!-- Đăng ký -->
+                <div>
+                    <h3 class="text-lg font-bold mb-6">Đăng ký nhận tin</h3>
+                    <p class="text-white text-sm mb-4">
+                        Nhận ưu đãi và kiến thức sức khỏe mới nhất.
+                    </p>
+                    <div class="flex">
+                        <input class="bg-white text-white border-none rounded-l-xl text-sm w-full placeholder:text-white/50 focus:ring-1 focus:ring-primary"
+                               placeholder="Email của bạn" type="email" />
+                        <button class="bg-primary px-4 rounded-r-xl hover:bg-primary transition-colors">
+                            <span class="material-symbols-outlined">send</span>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Disclaimer + pháp lý -->
+            <div class="max-w-[1280px] mx-auto pt-8 border-t border-white space-y-3 text-xs text-white text-center">
+                <p>
+                    Thông tin trên website chỉ mang tính chất tham khảo, không thay thế cho chẩn đoán hoặc điều trị y khoa.
+                </p>
+
+                <p>
+                    © 2026 Nhà thuốc Bảo An. Giấy phép kinh doanh số 0123456789 cấp bởi Sở KH&ĐT.
+                </p>
+
+                <p>
+                    Dược sĩ phụ trách chuyên môn: Vũ Bảo An - Chứng chỉ hành nghề số: 10109012004
+                </p>
+            </div>
+        </footer>
+    </div>
+
+</body>
+
+</html>
+@Html.Partial("_ChatBot")
+
+@if (ViewBag.LienHe != null)
+{
+    @Html.Partial("_LienHe")
+}
+
+@if (ViewBag.ThongBao != null)
+{
+    @Html.Partial("_MaGiamGia", (List<NhaThuocBaoAn.Models.MaGiamGia>)ViewBag.ThongBao)
+}

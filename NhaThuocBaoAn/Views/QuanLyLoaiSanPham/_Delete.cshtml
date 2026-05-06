@@ -1,0 +1,66 @@
+﻿@model NhaThuocBaoAn.Models.LoaiSanPham
+
+<div class="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur">
+
+    <form action="/QuanLyLoaiSanPham/Delete" method="post"
+          class="w-full max-w-md">
+
+        <input type="hidden" name="id_xoa" value="@Model.id" />
+
+        <div class="bg-white w-full rounded-[2rem] shadow-2xl overflow-hidden">
+
+            <!-- HEADER -->
+            <div class="px-8 py-6 border-b bg-red-50">
+                <h3 class="text-xl font-extrabold text-red-600 flex items-center gap-2">
+                    ⚠️ Xác nhận xóa
+                </h3>
+                <p class="text-sm text-slate-500 mt-1">
+                    Hành động này không thể hoàn tác
+                </p>
+            </div>
+
+            <!-- BODY -->
+            <div class="p-8 space-y-4">
+
+                <div class="bg-slate-50 rounded-xl p-4 space-y-2">
+                    <p class="text-sm">
+                        <span class="font-semibold text-slate-600">Tên loại:</span>
+                        <span class="font-bold text-slate-800">@Model.tenLoai</span>
+                    </p>
+
+                    <p class="text-sm">
+                        <span class="font-semibold text-slate-600">Danh mục:</span>
+                        <span class="text-slate-700">@Model.DanhMuc.tenDanhMuc</span>
+                    </p>
+                </div>
+
+                <!-- WARNING -->
+                <div class="bg-red-50 border border-red-200 text-red-600 text-sm rounded-xl p-4">
+                    ⚠️ Việc xóa loại sản phẩm này sẽ xóa toàn bộ sản phẩm liên quan!
+                </div>
+
+            </div>
+
+            <!-- FOOTER -->
+            <div class="px-8 py-5 border-t flex justify-end gap-3 bg-slate-50">
+
+                <button type="submit" name="option" value="huy"
+                        class="px-5 py-2.5 rounded-xl bg-gray-200 hover:bg-gray-300">
+                    Hủy
+                </button>
+
+                <button type="submit" name="option" value="xoa"
+                        class="px-6 py-2.5 bg-red-600 text-white rounded-xl hover:bg-red-700">
+                    Xóa
+                </button>
+
+            </div>
+        </div>
+    </form>
+</div>
+
+<script>
+    function closeModal() {
+        window.location.href = '/QuanLyLoaiSanPham/Index';
+    }
+</script>

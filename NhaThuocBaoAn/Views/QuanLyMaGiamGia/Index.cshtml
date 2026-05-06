@@ -1,0 +1,112 @@
+﻿@model List<NhaThuocBaoAn.Models.MaGiamGia>
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+    tailwind.config = {
+        theme: { extend: { colors: { primary: "#00288e" } } }
+    }
+</script>
+
+<div class="p-8">
+
+    <!-- HEADER -->
+    <div class="flex items-center justify-between mb-8">
+        <h1 class="text-2xl font-extrabold text-slate-800">Quản lý mã giảm giá</h1>
+        <a href="@Url.Action("Create","QuanLyMaGiamGia")"
+           class="bg-primary text-white px-6 py-2.5 rounded-xl flex items-center gap-2 font-semibold text-sm shadow-md hover:opacity-90 transition-all">
+            <span class="material-symbols-outlined">add</span>
+            Thêm mã
+        </a>
+    </div>
+
+    <!-- VOUCHER GRID -->
+    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+
+        @foreach (var item in Model)
+        {
+            <div class="bg-white rounded-2xl border overflow-hidden shadow-sm hover:shadow-md transition-all">
+
+                <!-- PHẦN TRÊN: MÀU PRIMARY -->
+                <div class="bg-primary px-5 py-4 flex items-center justify-between">
+
+                    <!-- PHẦN TRĂM GIẢM -->
+                    <div class="text-white">
+                        <p class="text-4xl font-extrabold leading-none">@item.phanTramGiam<span class="text-xl">%</span></p>
+                        <p class="text-xs text-blue-200 mt-1">Giảm tối đa @String.Format("{0:N0}đ", item.giamToiDa)</p>
+                    </div>
+
+                    <!-- MÃ CODE -->
+                    <div class="text-right">
+                        <p class="text-xs text-blue-200 mb-1">Mã code</p>
+                        <span class="bg-white text-primary font-mono font-extrabold text-sm px-3 py-1.5 rounded-lg tracking-widest">
+                            @item.maCode
+                        </span>
+                    </div>
+
+                </div>
+
+                <!-- ĐƯỜNG ZIGZAG PHÂN CÁCH -->
+                <div class="relative h-4 bg-white">
+                    <svg class="absolute -top-2 w-full" height="16" viewBox="0 0 400 16" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M0,0 Q10,16 20,0 Q30,16 40,0 Q50,16 60,0 Q70,16 80,0 Q90,16 100,0 Q110,16 120,0 Q130,16 140,0 Q150,16 160,0 Q170,16 180,0 Q190,16 200,0 Q210,16 220,0 Q230,16 240,0 Q250,16 260,0 Q270,16 280,0 Q290,16 300,0 Q310,16 320,0 Q330,16 340,0 Q350,16 360,0 Q370,16 380,0 Q390,16 400,0 L400,0 L0,0 Z"
+                              fill="#00288e" />
+                    </svg>
+                </div>
+
+                <!-- PHẦN DƯỚI: THÔNG TIN -->
+                <div class="px-5 pb-4 pt-1 space-y-3">
+
+                    <!-- ĐIỀU KIỆN & SỐ LƯỢNG -->
+                    <div class="flex items-center justify-between text-sm">
+                        <div class="flex items-center gap-1 text-slate-500">
+                            <span class="material-symbols-outlined text-base">shopping_cart</span>
+                            <span>Đơn từ <span class="font-semibold text-slate-700">@String.Format("{0:N0}đ", item.dieuKienDonHang)</span></span>
+                        </div>
+                        <div class="flex items-center gap-1 text-slate-500">
+                            <span class="material-symbols-outlined text-base">confirmation_number</span>
+                            <span>Còn <span class="font-semibold text-slate-700">@item.soLuong</span></span>
+                        </div>
+                    </div>
+
+                    <!-- ĐƯỜNG KẺ CHẤM -->
+                    <div class="border-t border-dashed border-slate-200"></div>
+
+                    <!-- TRẠNG THÁI + THAO TÁC -->
+                    <div class="flex items-center justify-between">
+
+                        <!-- DROPDOWN TRẠNG THÁI -->
+                        <form action="/QuanLyMaGiamGia/CapNhatTrangThai" method="post">
+                            <input type="hidden" name="id" value="@item.id" />
+                            <select name="trangThai" onchange="this.form.submit()"
+                                    class="border rounded-lg py-1.5 px-2 text-xs cursor-pointer
+                                    @(item.trangThai == true ? "bg-green-50 text-green-700 border-green-200" : "bg-red-50 text-red-700 border-red-200")">
+                                @if (item.trangThai == true)
+                                {
+                                    <option value="true" selected>Hoạt động</option>
+                                    <option value="false">Ngừng</option>
+                                }
+                                else
+                                {
+                                    <option value="true">Hoạt động</option>
+                                    <option value="false" selected>Ngừng</option>
+                                }
+                            </select>
+                        </form>
+
+                        <!-- NÚT SỬA -->
+                        <a href="@Url.Action("Edit","QuanLyMaGiamGia", new { id = item.id })"
+                           class="w-8 h-8 rounded-full inline-flex items-center justify-center text-slate-400 hover:bg-blue-100 hover:text-blue-600 transition">
+                            <span class="material-symbols-outlined text-lg">edit</span>
+                        </a>
+
+                    </div>
+                </div>
+
+            </div>
+        }
+
+    </div>
+</div>

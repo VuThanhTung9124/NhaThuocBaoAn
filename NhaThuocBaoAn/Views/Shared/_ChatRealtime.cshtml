@@ -1,0 +1,375 @@
+﻿@{
+    var uid = Session["UserId"] != null ? Session["UserId"].ToString() : "";
+    var uname = Session["UserName"] != null ? Session["UserName"].ToString() : "Khách";
+}
+<style>
+    #crWidget {
+        position: fixed;
+        bottom: 24px;
+        right: 24px;
+        z-index: 9999;
+        font-family: 'Inter',sans-serif;
+    }
+
+    #crBtn {
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        background: #1152d4;
+        border: none;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 4px 16px rgba(17,82,212,.35);
+        transition: transform .2s;
+        position: relative;
+    }
+
+        #crBtn:hover {
+            transform: scale(1.08);
+        }
+
+        #crBtn svg {
+            width: 26px;
+            height: 26px;
+            fill: white;
+        }
+
+    #crDot {
+        position: absolute;
+        top: 0;
+        right: 0;
+        min-width: 16px;
+        height: 16px;
+        background: #ef4444;
+        border-radius: 8px;
+        border: 2px solid white;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        font-size: 10px;
+        font-weight: 700;
+        color: white;
+        padding: 0 3px;
+    }
+
+    #crPanel {
+        position: absolute;
+        bottom: 68px;
+        right: 0;
+        width: 320px;
+        background: #fff;
+        border-radius: 16px;
+        border: 1px solid #e2e8f0;
+        flex-direction: column;
+        overflow: hidden;
+        box-shadow: 0 8px 32px rgba(0,0,0,.13);
+        display: none;
+    }
+
+        #crPanel.open {
+            display: flex;
+        }
+
+    #crHead {
+        background: linear-gradient(135deg,#1152d4,#0a2e7a);
+        padding: 14px 16px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: white;
+    }
+
+        #crHead .av {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: rgba(255,255,255,.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 13px;
+            flex-shrink: 0;
+        }
+
+        #crHead .inf p {
+            margin: 0;
+            line-height: 1.35;
+        }
+
+        #crHead .inf .nm {
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        #crHead .inf .st {
+            font-size: 11px;
+            opacity: .8;
+        }
+
+        #crHead .cls {
+            margin-left: auto;
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+            font-size: 18px;
+            opacity: .8;
+        }
+
+    #crMsgs {
+        height: 240px;
+        overflow-y: auto;
+        padding: 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        background: #f8fafc;
+    }
+
+    .cr-row {
+        display: flex;
+        align-items: flex-end;
+        gap: 6px;
+    }
+
+        .cr-row.me {
+            flex-direction: row-reverse;
+        }
+
+    .cr-bub {
+        max-width: 78%;
+        padding: 8px 12px;
+        border-radius: 14px;
+        font-size: 13px;
+        line-height: 1.5;
+        word-break: break-word;
+    }
+
+        .cr-bub.other {
+            background: #fff;
+            border: 1px solid #e2e8f0;
+            color: #1e293b;
+            border-bottom-left-radius: 3px;
+        }
+
+        .cr-bub.me {
+            background: #1152d4;
+            color: white;
+            border-bottom-right-radius: 3px;
+        }
+
+    #crFoot {
+        display: flex;
+        gap: 8px;
+        padding: 10px 12px;
+        border-top: 1px solid #e2e8f0;
+        background: #fff;
+        align-items: center;
+    }
+
+        #crFoot input {
+            flex: 1;
+            border: 1px solid #e2e8f0;
+            border-radius: 20px;
+            padding: 7px 14px;
+            font-size: 13px;
+            outline: none;
+            background: #f8fafc;
+        }
+
+            #crFoot input:focus {
+                border-color: #1152d4;
+            }
+
+        #crFoot button {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: #1152d4;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+            #crFoot button:hover {
+                background: #0a2e7a;
+            }
+
+            #crFoot button svg {
+                width: 16px;
+                height: 16px;
+                fill: white;
+            }
+
+    #crWelcome {
+        text-align: center;
+        color: #94a3b8;
+        font-size: 13px;
+        padding: 30px 16px;
+    }
+
+    #crNotLogin {
+        padding: 16px;
+        text-align: center;
+        font-size: 13px;
+        color: #64748b;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        align-items: center;
+    }
+
+        #crNotLogin a {
+            background: #1152d4;
+            color: white;
+            padding: 7px 20px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: none;
+        }
+</style>
+
+<div id="crWidget">
+    <button id="crBtn" onclick="crToggle()">
+        <div id="crDot"></div>
+        <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z" /></svg>
+    </button>
+    <div id="crPanel">
+        <div id="crHead">
+            <div class="av">BA</div>
+            <div class="inf">
+                <p class="nm">Dược sĩ Bảo An</p>
+                <p class="st">● Hỗ trợ trực tuyến</p>
+            </div>
+            <button class="cls" onclick="crToggle()">✕</button>
+        </div>
+
+        @if (string.IsNullOrEmpty(uid))
+        {
+            <!-- Chưa đăng nhập -->
+            <div style="flex:1; display:flex; align-items:center;">
+                <div id="crNotLogin">
+                    <span style="font-size:32px;">💬</span>
+                    <p style="margin:0; font-weight:600; color:#1e293b;">Chat với dược sĩ</p>
+                    <p style="margin:0; font-size:12px;">Vui lòng đăng nhập để nhắn tin với chúng tôi</p>
+                    <a href="/NguoiDungs/DangNhap?openChat=1">Đăng nhập ngay</a>
+                </div>
+            </div>
+        }
+        else
+        {
+            <div id="crMsgs">
+                <div id="crWelcome">Xin chào <strong>@uname</strong>! Chúng tôi luôn sẵn sàng hỗ trợ bạn 💊</div>
+            </div>
+            <div id="crFoot">
+                <input type="text" id="crInput" placeholder="Nhập tin nhắn..." onkeydown="if(event.key==='Enter')crSend()" />
+                <button onclick="crSend()">
+                    <svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" /></svg>
+                </button>
+            </div>
+        }
+    </div>
+</div>
+
+@if (!string.IsNullOrEmpty(uid))
+{
+    <script>
+    (function () {
+        var UID = '@uid';
+        var UNAME = '@Html.Raw(uname)';
+        var isOpen = false;
+        var metaRef = db.ref('chats/' + UID + '/meta');
+        var msgsRef = db.ref('chats/' + UID + '/messages');
+
+        // Ghi meta khi load trang
+        metaRef.update({ userId: UID, userName: UNAME, lastActive: Date.now() });
+
+        window.crToggle = function () {
+            isOpen = !isOpen;
+            document.getElementById('crPanel').classList.toggle('open', isOpen);
+            if (isOpen) {
+                document.getElementById('crDot').style.display = 'none';
+                metaRef.update({ unreadByUser: 0 });
+                setTimeout(function(){ document.getElementById('crInput').focus(); }, 100);
+            }
+        };
+
+        window.crSend = function () {
+            var inp = document.getElementById('crInput');
+            var txt = inp.value.trim();
+            if (!txt) return;
+            var welcome = document.getElementById('crWelcome');
+            if (welcome) welcome.remove();
+            msgsRef.push({ sender: UID, senderName: UNAME, message: txt, time: Date.now(), fromAdmin: false });
+            metaRef.update({ lastMessage: txt, lastTime: Date.now(), userName: UNAME, userId: UID });
+            db.ref('chats/' + UID + '/meta/unreadByAdmin').transaction(function(v){ return (v||0)+1; });
+            inp.value = '';
+        };
+
+        msgsRef.on('child_added', function (snap) {
+            var d = snap.val();
+            var isMine = !d.fromAdmin;
+
+            var box = document.getElementById('crMsgs');
+            if (!box) return;
+
+            var row = document.createElement('div');
+            row.className = 'cr-row' + (isMine ? ' me' : '');
+
+            row.innerHTML =
+                '<div class="cr-bub ' + (isMine ? 'me' : 'other') + '">' +
+                esc(d.message) +
+                '</div>';
+
+            box.appendChild(row);
+            box.scrollTop = 99999;
+
+            // 👉 Nếu là tin từ admin
+            if (!isMine) {
+                if (!isOpen) {
+                    // 🔴 Tăng unread trong Firebase
+                    db.ref('chats/' + UID + '/meta/unreadByUser')
+                        .transaction(function (v) {
+                            return (v || 0) + 1;
+                        });
+
+                    // 🔴 Hiển thị badge
+                    var dot = document.getElementById('crDot');
+                    dot.style.display = 'flex';
+                } else {
+                    // 👉 Nếu đang mở chat thì reset unread luôn
+                    db.ref('chats/' + UID + '/meta/unreadByUser').set(0);
+                }
+            }
+        });
+        });
+
+        function esc(s){ return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+    })();
+        window.addEventListener("load", function () {
+            var urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.get("openChat") === "1") {
+                crToggle();
+            }
+        });
+        metaRef.child("unreadByUser").on("value", function (snap) {
+            var v = snap.val() || 0;
+            var dot = document.getElementById("crDot");
+
+            if (v > 0 && !isOpen) {
+                dot.style.display = "flex";
+                dot.textContent = v > 9 ? "9+" : v;
+            } else {
+                dot.style.display = "none";
+            }
+        });
+
+    </script>
+}

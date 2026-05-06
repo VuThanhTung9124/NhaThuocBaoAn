@@ -1,0 +1,233 @@
+﻿@*@ViewBag.ErrorDangKy
+
+    <form action="/NguoiDungs/DangKy" method="post">
+        <label for="ten_dang_nhap">Ten dang nhap:</label>
+        <input type="text" name="ten_dang_nhap" />
+        <br />
+        <label for="ho_va_ten">Ho va ten:</label>
+        <input type="text" name="ho_va_ten" />
+        <br />
+        <label for="email">Email:</label>
+        <input type="text" name="email" />
+        <br />
+        <label for="so_dien_thoai">So dien thoai:</label>
+        <input type="text" name="so_dien_thoai" />
+        <br />
+        <label for="mat_khau">Mat khau:</label>
+        <input type="password" name="mat_khau" />
+        <br />
+        <label for="xac_nhan_mat_khau">Xac nhan mat khau:</label>
+        <input type="password" name="xac_nhan_mat_khau" />
+        <br />
+        <button type="submit">Dang ky</button>
+        <br />
+        <p>Ban da co tai khoan? @Html.ActionLink("Dang nhap", "DangNhap")</p>
+    </form>*@
+@{ 
+    Layout = null;
+}
+
+
+<!DOCTYPE html>
+
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#1152d4",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#121820",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark min-h-screen flex items-center justify-center p-0 m-0">
+    <div class="flex w-full min-h-screen">
+        <!-- Left Side -->
+        <div class="hidden lg:flex lg:w-1/2 relative overflow-hidden">
+            <!-- Background Image -->
+            <img class="absolute inset-0 w-full h-full object-cover"
+                 src="https://lh3.googleusercontent.com/aida-public/AB6AXuCTzaPkdhgOHNW_LDmDZyFfLDKA9ykwqFu-3edH-2xL1vwCbtUYLpvPXJkNr8dULqRXEtdAAeBNrXXXmzEbvCBoiBajrbEWyqJEhhhqFTH-jtk76zAZZ4bODLck2Ju4tJ415lRleyAwvC4xdPry1CSjfZLhhA7JqkIVOXJgnG3BKO_vgXnHJca9Bk-1AzRsdm8Y6jl_8EVmxiz2eoIKNphre5XGPrqBdu4oV_VtJEhdm4lUxdoDFeLwTICYr3xK5ouWSdm0HHI7dL5X" />
+            <!-- Overlay -->
+            <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent"></div>
+            <!-- Content -->
+            <div class="relative z-10 flex flex-col justify-end p-16 text-white">
+                <!-- Logo -->
+                <div class="flex items-center gap-4 mb-8">
+                    <img src="/Image/logo/logo.png" class="h-16 w-auto rounded-xl">
+                    <div>
+                        <h1 class="text-4xl font-bold tracking-wide leading-tight">Nhà Thuốc Bảo An</h1>
+                        <h4 class="text-lg text-white/90 mt-1">Chăm sóc sức khỏe cộng đồng</h4>
+                    </div>
+                </div>
+                <!-- Main Title -->
+                <h2 class="text-5xl font-bold leading-tight mb-6">
+                    Chăm sóc sức khỏe <br>
+                    <span class="text-blue-300">an toàn – tận tâm</span>
+                </h2>
+                <!-- Description -->
+                <p class="text-lg text-white/90 max-w-md leading-relaxed mb-10">
+                    Hệ thống nhà thuốc cung cấp dược phẩm chính hãng,
+                    tư vấn bởi dược sĩ chuyên môn và dịch vụ chăm sóc
+                    sức khỏe tận tâm cho bạn và gia đình.
+                </p>
+                <!-- Features -->
+                <div class="grid grid-cols-2 gap-6 text-sm">
+                    <div class="flex items-center gap-3">
+                        <span class="material-symbols-outlined text-blue-300">verified</span>
+                        <span>Dược phẩm chính hãng</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span class="material-symbols-outlined text-blue-300">support_agent</span>
+                        <span>Dược sĩ tư vấn</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span class="material-symbols-outlined text-blue-300">local_shipping</span>
+                        <span>Giao thuốc nhanh</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span class="material-symbols-outlined text-blue-300">favorite</span>
+                        <span>Chăm sóc tận tâm</span>
+                    </div>
+                </div>
+                <!-- Stats -->
+                <div class="mt-12 flex gap-12">
+                    <div>
+                        <p class="text-3xl font-bold">10.000+</p>
+                        <p class="text-sm text-white/70">Khách hàng</p>
+                    </div>
+                    <div>
+                        <p class="text-3xl font-bold">24/7</p>
+                        <p class="text-sm text-white/70">Hỗ trợ</p>
+                    </div>
+                    <div>
+                        <p class="text-3xl font-bold">100%</p>
+                        <p class="text-sm text-white/70">Chính hãng</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Right Side: Registration Form -->
+        <div class="w-full lg:w-1/2 flex items-center justify-center p-6 sm:p-12 lg:p-20 bg-background-light dark:bg-background-dark">
+            <div class="w-full max-w-md">
+                <div class="mb-10 lg:hidden flex items-center gap-2">
+                    <span class="material-symbols-outlined text-primary text-3xl">medical_services</span>
+                    <span class="text-2xl font-bold text-slate-900 dark:text-slate-100">Bảo An</span>
+                </div>
+                <div class="mb-8">
+                    <h2 class="text-3xl font-bold text-slate-900 dark:text-slate-100 mb-2">Đăng ký tài khoản</h2>
+                    <p class="text-slate-600 dark:text-slate-400">Vui lòng điền thông tin bên dưới để bắt đầu.</p>
+                </div>
+                @if (ViewBag.ErrorDangKy != null)
+                {
+                    <div class="mb-4 text-red-500 text-sm font-medium">
+                        @ViewBag.ErrorDangKy
+                    </div>
+                }
+                <form class="space-y-5" action="/NguoiDungs/DangKy" method="post">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <!-- Full Name -->
+                        <div class="space-y-1.5">
+                            <label for="ho_va_ten" class="text-sm font-semibold text-slate-700 dark:text-slate-300">Họ và tên</label>
+                            <div class="relative">
+                                <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xl">person</span>
+                                <input required name="ho_va_ten" class="w-full pl-10 pr-4 py-3 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all text-slate-900 dark:text-slate-100" placeholder="Nguyễn Văn A" type="text" />
+                            </div>
+                        </div>
+                        <!-- Phone Number -->
+                        <div class="space-y-1.5">
+                            <label for="so_dien_thoai" class="text-sm font-semibold text-slate-700 dark:text-slate-300">Số điện thoại</label>
+                            <div class="relative">
+                                <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xl">call</span>
+                                <input required name="so_dien_thoai" class="w-full pl-10 pr-4 py-3 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all text-slate-900 dark:text-slate-100" placeholder="090x xxx xxx" type="tel" />
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Username -->
+                    <div class="space-y-1.5">
+                        <label for="ten_dang_nhap" class="text-sm font-semibold text-slate-700 dark:text-slate-300">Tên đăng nhập</label>
+                        <div class="relative">
+                            <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xl">badge</span>
+                            <input required name="ten_dang_nhap" class="w-full pl-10 pr-4 py-3 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all text-slate-900 dark:text-slate-100" placeholder="tendangnhap123" type="text" />
+                        </div>
+                    </div>
+                    <!-- Email -->
+                    <div class="space-y-1.5">
+                        <label for="email" class="text-sm font-semibold text-slate-700 dark:text-slate-300">Email</label>
+                        <div class="relative">
+                            <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xl">mail</span>
+                            <input required name="email" class="w-full pl-10 pr-4 py-3 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all text-slate-900 dark:text-slate-100" placeholder="email@vi-du.com" type="email" />
+                        </div>
+                    </div>
+                    <!-- Passwords -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="space-y-1.5">
+                            <label for="mat_khau" class="text-sm font-semibold text-slate-700 dark:text-slate-300">Mật khẩu</label>
+                            <div class="relative">
+                                <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xl">lock</span>
+                                <input required name="mat_khau" class="w-full pl-10 pr-4 py-3 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all text-slate-900 dark:text-slate-100" placeholder="••••••••" type="password" />
+                            </div>
+                        </div>
+                        <div class="space-y-1.5">
+                            <label for="xac_nhan_mat_khau" class="text-sm font-semibold text-slate-700 dark:text-slate-300">Xác nhận mật khẩu</label>
+                            <div class="relative">
+                                <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xl">shield</span>
+                                <input required name="xac_nhan_mat_khau" class="w-full pl-10 pr-4 py-3 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all text-slate-900 dark:text-slate-100" placeholder="••••••••" type="password" />
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Terms -->
+                    <div class="flex items-start gap-2 pt-2">
+                        <input class="mt-1 rounded border-slate-300 text-primary focus:ring-primary" id="terms" type="checkbox" />
+                        <label class="text-sm text-slate-600 dark:text-slate-400" for="terms">
+                            Tôi đồng ý với <a class="text-primary hover:underline font-medium" href="#">Điều khoản sử dụng</a> và <a class="text-primary hover:underline font-medium" href="#">Chính sách bảo mật</a>.
+                        </label>
+                    </div>
+                    <!-- Submit -->
+                    <button class="w-full py-4 bg-primary hover:bg-primary/90 text-white font-bold rounded-lg shadow-lg shadow-primary/20 transition-all transform active:scale-[0.98] mt-4" type="submit">
+                        Đăng ký ngay
+                    </button>
+                </form>
+                <div class="mt-8 text-center">
+                    <p class="text-slate-600 dark:text-slate-400">
+                        Bạn đã có tài khoản?
+                        <a class="text-primary font-bold hover:underline ml-1" href="/NguoiDungs/DangNhap">Đăng nhập</a>
+                    </p>
+                </div>
+                @*<div class="mt-12 flex items-center justify-center gap-6">
+            <div class="h-px bg-slate-200 dark:bg-slate-700 flex-1"></div>
+            <span class="text-slate-400 text-sm uppercase tracking-widest font-medium">Hoặc đăng ký bằng</span>
+            <div class="h-px bg-slate-200 dark:bg-slate-700 flex-1"></div>
+        </div>
+        <div class="mt-8 grid grid-cols-2 gap-4">
+            <button class="flex items-center justify-center gap-2 py-3 px-4 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-700 transition-all font-medium text-slate-700 dark:text-slate-300">
+                <img alt="Google" class="w-5 h-5" data-alt="Google logo icon" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBjwYFKnStu5qPbeVT3I-yqikQbPFDAu1QkQJSTjw2gurKLaKzzFuRfX97hibJyCx7sXqA5vtqNbMhzDh8znxHKDPk9bSeacIoinm5ocQyy41S5fKntpf8D1W9WYs03IiEHU_-sPRZv5zl2mNbRNbKmXGjpFl8i3Z7TWbSBYJ8GpKGKhiMKD6gP6cUcCBYeF_W0LcGkEutO_Z0V3k-su4wDYOWBFuk0zjj0q7Rrw9cAzveB7k3odVwv0UHTLxda3mRwm_OuGCpVniza" />
+                Google
+            </button>
+        </div>*@
+            </div>
+        </div>
+    </div>
+</body>
+</html>

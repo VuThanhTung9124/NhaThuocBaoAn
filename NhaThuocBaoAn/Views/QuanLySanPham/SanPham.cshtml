@@ -1,0 +1,329 @@
+﻿@model List<NhaThuocBaoAn.Models.SanPham>
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var stt = 1;
+
+    var ds_dm = ViewBag.DanhMuc as List<NhaThuocBaoAn.Models.DanhMuc>;
+}
+
+
+
+
+
+<!DOCTYPE html>
+
+<html class="light" lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Diên Khang - Quản lý sản phẩm</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-tertiary-fixed": "#131e19",
+                        "inverse-surface": "#2d3133",
+                        "on-secondary-fixed": "#002113",
+                        "on-primary-fixed": "#001453",
+                        "tertiary-fixed-dim": "#bdcac1",
+                        "on-surface-variant": "#444653",
+                        "on-error": "#ffffff",
+                        "outline-variant": "#c4c5d5",
+                        "surface-container-lowest": "#ffffff",
+                        "surface": "#f7f9fb",
+                        "on-tertiary-fixed-variant": "#3e4943",
+                        "surface-container-high": "#e6e8ea",
+                        "primary": "#00288e",
+                        "tertiary-container": "#424e48",
+                        "surface-container-highest": "#e0e3e5",
+                        "primary-container": "#1e40af",
+                        "secondary": "#006c49",
+                        "error-container": "#ffdad6",
+                        "secondary-fixed": "#6ffbbe",
+                        "on-primary-container": "#a8b8ff",
+                        "surface-tint": "#3755c3",
+                        "surface-container-low": "#f2f4f6",
+                        "on-background": "#191c1e",
+                        "surface-dim": "#d8dadc",
+                        "secondary-fixed-dim": "#4edea3",
+                        "secondary-container": "#6cf8bb",
+                        "error": "#ba1a1a",
+                        "primary-fixed": "#dde1ff",
+                        "on-tertiary": "#ffffff",
+                        "on-surface": "#191c1e",
+                        "on-error-container": "#93000a",
+                        "surface-container": "#eceef0",
+                        "outline": "#757684",
+                        "primary-fixed-dim": "#b8c4ff",
+                        "on-primary": "#ffffff",
+                        "surface-variant": "#e0e3e5",
+                        "surface-bright": "#f7f9fb",
+                        "tertiary-fixed": "#d9e6dd",
+                        "background": "#f7f9fb",
+                        "on-tertiary-container": "#b2bfb6",
+                        "on-primary-fixed-variant": "#173bab",
+                        "tertiary": "#2c3731",
+                        "on-secondary-fixed-variant": "#005236",
+                        "on-secondary": "#ffffff",
+                        "inverse-primary": "#b8c4ff",
+                        "inverse-on-surface": "#eff1f3",
+                        "on-secondary-container": "#00714d"
+                    },
+                    fontFamily: {
+                        "headline": ["Inter"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface antialiased">
+    <!-- Shell Layout -->
+    <div class="flex min-h-screen">
+
+        <!-- Main Canvas -->
+        <main class="flex-1 flex flex-col h-screen relative">
+            <!-- TopAppBar (Authority Source: JSON) -->
+            <!-- Scrollable Content Canvas -->
+            <div class="p-8 bg-surface">
+                <!-- Breadcrumb & Page Header -->
+                <div class="mb-8">
+                    <nav aria-label="Breadcrumb" class="flex mb-2">
+                        <ol class="inline-flex items-center space-x-1 md:space-x-3 text-xs font-medium text-slate-400">
+                            <li class="inline-flex items-center">
+                                <a class="hover:text-primary" href="#">Trang chủ</a>
+                            </li>
+                            <li>
+                                <div class="flex items-center">
+                                    <span class="material-symbols-outlined text-sm mx-1">chevron_right</span>
+                                    <span class="text-slate-500">Quản lý sản phẩm</span>
+                                </div>
+                            </li>
+                        </ol>
+                    </nav>
+                    <div class="flex items-center justify-between">
+                        <h1 class="text-2xl font-extrabold text-on-surface tracking-tight">Quản lý sản phẩm</h1>
+                        <a href="@Url.Action("ThemSanPham","QuanLySanPham")"
+                           class="bg-primary text-on-primary px-6 py-2.5 rounded-xl flex items-center gap-2 font-semibold text-sm shadow-md hover:opacity-90 transition-all">
+                            <span class="material-symbols-outlined">add</span>
+                            Thêm sản phẩm mới
+                        </a>
+                    </div>
+                </div>
+                <form action="/QuanLySanPham/LocVaSapXep" method="post">
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-4 mb-8">
+
+                        <!-- SEARCH -->
+                        <div class="md:col-span-6 bg-white p-1 rounded-xl shadow-sm border flex items-center">
+                            <span class="material-symbols-outlined text-slate-400 ml-4">search</span>
+                            <input class="w-full border-none focus:ring-0 text-sm bg-transparent placeholder:text-slate-400 px-3 py-3"
+                                   placeholder="Tìm kiếm theo tên sản phẩm..."
+                                   type="text" name="tuKhoa" value="@ViewBag.TuKhoa" />
+                        </div>
+
+                        <!-- LỌC DANH MỤC -->
+                        <div class="md:col-span-3">
+                            <select name="chonDanhMuc" onchange="this.form.submit()"
+                                    class="w-full bg-white border rounded-xl py-3.5 text-sm text-slate-600 shadow-sm">
+                                <option value="0" @(ViewBag.ChonDanhMuc == null || ViewBag.ChonDanhMuc == 0 ? "selected" : "")>Tất cả danh mục</option>
+                                @foreach (var item_dm in ds_dm)
+                                {
+                                    <option value="@item_dm.id" @(ViewBag.ChonDanhMuc == item_dm.id ? "selected" : "")>@item_dm.tenDanhMuc</option>
+                                }
+                            </select>
+                        </div>
+
+                        <!-- SẮP XẾP -->
+                        <div class="md:col-span-3">
+                            <select name="chonSapXep" onchange="this.form.submit()"
+                                    class="w-full bg-white border rounded-xl py-3.5 text-sm text-slate-600 shadow-sm">
+                                <option value="macDinh" @(ViewBag.ChonSapXep == "macDinh" || ViewBag.ChonSapXep == null ? "selected" : "")>Sắp xếp: Mặc định</option>
+                                <option value="tangDan" @(ViewBag.ChonSapXep == "tangDan" ? "selected" : "")>Giá: Thấp đến Cao</option>
+                                <option value="giamDan" @(ViewBag.ChonSapXep == "giamDan" ? "selected" : "")>Giá: Cao đến Thấp</option>
+                                <option value="banChay" @(ViewBag.ChonSapXep == "banChay" ? "selected" : "")>Bán chạy</option>
+                            </select>
+                        </div>
+
+                    </div>
+                </form>
+                <!-- Data Table Container -->
+                <div class="bg-surface-container-lowest rounded-2xl shadow-sm overflow-hidden border border-outline-variant/15">
+                    <!-- TABLE -->
+                    <div class="bg-surface-container-lowest rounded-2xl shadow-sm overflow-hidden border border-outline-variant/15">
+
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-primary text-white">
+                                    <th class="px-6 py-4 text-xs font-bold uppercase tracking-wider w-12 text-center">STT</th>
+                                    <th class="px-6 py-4 text-xs font-bold uppercase tracking-wider">Ảnh</th>
+                                    <th class="px-6 py-4 text-xs font-bold uppercase tracking-wider">Sản phẩm</th>
+                                    <th class="px-6 py-4 text-xs font-bold uppercase tracking-wider">Giá bán</th>
+                                    <th class="px-6 py-4 text-xs font-bold uppercase tracking-wider">Trạng thái</th>
+                                    <th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-right">Thao tác</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-outline-variant/10">
+
+                                @foreach (var item in Model)
+                                {
+                                    var anh = item.HinhAnhs.FirstOrDefault();
+
+                                    <tr class="hover:bg-surface-container-low/30 transition-colors group">
+
+                                        <!-- STT -->
+                                        <td class="px-6 py-4 text-sm text-slate-400 font-medium text-center">
+                                            @stt
+                                        </td>
+
+                                        <!-- ẢNH -->
+                                        <td class="px-6 py-4">
+                                            <div class="w-14 h-14 bg-surface-container-highest rounded-lg overflow-hidden flex items-center justify-center p-1">
+                                                @if (anh != null)
+                                                {
+                                                    <img src="@Url.Content("~/Image/SanPham/" + anh.duongDan)"
+                                                         class="w-full h-full object-contain" />
+                                                }
+                                                else
+                                                {
+                                                    <span class="text-xs text-slate-400">No Img</span>
+                                                }
+                                            </div>
+                                        </td>
+
+                                        <!-- TÊN -->
+                                        <td class="px-6 py-4">
+                                            <p class="text-sm font-bold text-on-surface">
+                                                @item.tenSanPham
+                                            </p>
+                                            <p class="text-[11px] font-medium text-slate-400">
+                                                ID: @item.id
+                                            </p>
+                                        </td>
+
+                                        <!-- GIÁ -->
+                                        <td class="px-6 py-4 font-bold text-sm text-primary">
+                                            @String.Format("{0:N0} đ", item.giaCoBan)
+                                        </td>
+
+                                        <!-- TRẠNG THÁI -->
+                                        <td class="px-6 py-4">
+                                            @if (item.trangThai == true)
+                                            {
+                                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-secondary-container text-on-secondary-container">
+                                                    Đang bán
+                                                </span>
+                                            }
+                                            else
+                                            {
+                                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-error-container text-on-error-container">
+                                                    Ngừng
+                                                </span>
+                                            }
+                                        </td>
+
+                                        <!-- ACTION -->
+                                        <td class="px-6 py-4 text-right">
+                                            <div class="flex items-center justify-end gap-2">
+
+                                                <!-- XEM -->
+                                                <a href="@Url.Action("XemSanPham","QuanLySanPham", new { id = item.id })"
+                                                   class="w-8 h-8 rounded-full flex items-center justify-center text-slate-400 hover:bg-primary-fixed hover:text-primary transition-all">
+                                                    <span class="material-symbols-outlined text-lg">visibility</span>
+                                                </a>
+
+                                                <!-- SỬA -->
+                                                <a href="@Url.Action("SuaSanPham","QuanLySanPham", new { id = item.id })"
+                                                   class="w-8 h-8 rounded-full flex items-center justify-center text-slate-400 hover:bg-primary-fixed hover:text-primary transition-all">
+                                                    <span class="material-symbols-outlined text-lg">edit</span>
+                                                </a>
+
+                                                <!-- XÓA -->
+                                                <a href="@Url.Action("XoaSanPham","QuanLySanPham", new { id = item.id })"
+                                                   class="w-8 h-8 rounded-full flex items-center justify-center text-slate-400 hover:bg-error-container hover:text-error transition-all">
+                                                    <span class="material-symbols-outlined text-lg">delete</span>
+                                                </a>
+
+                                            </div>
+                                        </td>
+
+                                    </tr>
+
+                                    stt++;
+                                }
+
+                            </tbody>
+                        </table>
+
+                    </div>
+                    <!-- Pagination -->
+                    <div class="px-6 py-4 border-t border-outline-variant/10 flex items-center justify-between bg-surface-container-low/20">
+                        <span class="text-xs font-medium text-slate-400">Hiển thị 1 - 3 của 1.240 sản phẩm</span>
+                        <div class="flex gap-1">
+                            <button class="w-8 h-8 rounded-lg flex items-center justify-center border border-outline-variant/30 text-slate-400 hover:bg-surface-container transition-colors disabled:opacity-50" disabled="">
+                                <span class="material-symbols-outlined text-lg">chevron_left</span>
+                            </button>
+                            <button class="w-8 h-8 rounded-lg flex items-center justify-center bg-primary text-on-primary font-bold text-xs shadow-sm">1</button>
+                            <button class="w-8 h-8 rounded-lg flex items-center justify-center border border-outline-variant/30 text-slate-600 hover:bg-surface-container transition-colors font-bold text-xs">2</button>
+                            <button class="w-8 h-8 rounded-lg flex items-center justify-center border border-outline-variant/30 text-slate-600 hover:bg-surface-container transition-colors font-bold text-xs">3</button>
+                            <button class="w-8 h-8 rounded-lg flex items-center justify-center border border-outline-variant/30 text-slate-400 hover:bg-surface-container transition-colors">
+                                <span class="material-symbols-outlined text-lg">chevron_right</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+        </main>
+    </div>
+
+    <!-- PARTIAL -->
+    @if (ViewBag.SuaSanPham != null)
+    {
+        @Html.Partial("_SuaSanPham", (NhaThuocBaoAn.Models.SanPham)ViewBag.SuaSanPham)
+    }
+
+    @if (ViewBag.ThemSanPham != null)
+    {
+        @Html.Partial("_ThemSanPham")
+    }
+
+    @if (ViewBag.XemSanPham != null)
+    {
+        @Html.Partial("_XemSanPham", (NhaThuocBaoAn.Models.SanPham)ViewBag.XemSanPham)
+    }
+
+    @if (ViewBag.XoaSanPham != null)
+    {
+        @Html.Partial("_XoaSanPham", (NhaThuocBaoAn.Models.SanPham)ViewBag.XoaSanPham)
+    }
+</body>
+</html>
+

@@ -1,0 +1,48 @@
+﻿@model List<NhaThuocBaoAn.Models.HoSoSucKhoe>
+@{ 
+    Layout = null;
+    int stt = 1;
+}
+
+@Html.ActionLink("Them", "Create", "HoSoSucKhoe")
+
+<table>
+    <tr>
+        <th>STT</th>
+        <th>Họ tên</th>
+        <th>Ngày sinh</th>
+        <th>Giới tính</th>
+        <th>Chiều cao</th>
+        <th>Cân nặng</th>
+        <th>Nhóm máu</th>
+        <th>Dị ứng</th>
+        <th>Bệnh nền</th>
+        <th>Mối quan hệ</th>
+        <th>Thuoc dang dung</th>
+        <th>Ghi chú</th>
+        <th>Ngày tạo</th>
+        <th>Thao tac</th>
+    </tr>
+    @foreach (var item in Model)
+    {
+    <tr>
+        <td>@stt</td>
+        <td>@item.hoTen</td>
+        <td>@item.ngaySinh</td>
+        <td>@item.gioiTinh</td>
+        <td>@item.chieuCao</td>
+        <td>@item.canNang</td>
+        <td>@item.nhomMau</td>
+        <td>@item.diUng</td>
+        <td>@item.benhNen</td>
+        <td>@item.moiQuanHe</td>
+        <td>@item.thuocDangDung</td>
+        <td>@item.ghiChu</td>
+        <td>@item.ngayTao</td>
+        <td>
+            @Html.ActionLink("Sua", "Edit", new {id = item.id}) ||
+            @Html.ActionLink("Xoa", "Delete",  new {id = item.id})
+        </td>
+    </tr>
+    }
+</table>

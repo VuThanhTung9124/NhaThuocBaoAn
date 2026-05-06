@@ -1,0 +1,23 @@
+﻿@model NhaThuocBaoAn.Models.DonHang
+
+<div class="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
+    <div class="bg-white p-6 rounded-xl shadow-lg w-[400px] text-center">
+        <h2 class="text-lg font-bold mb-4">Xác nhận hủy đơn hàng?</h2>
+
+        <form action="/DonHangs/XoaDonHang" method="post">
+            <input type="hidden" name="don_hang_id" value="@Model.id" />
+
+            <div class="flex justify-center gap-4">
+                <button type="submit" name="option" value="xoa"
+                        class="px-4 py-2 bg-red-600 text-white rounded">
+                    Xác nhận
+                </button>
+
+                <button type="submit" name="option" value="huy"
+                        class="px-4 py-2 bg-gray-300 text-white rounded">
+                    Đóng
+                </button>
+            </div>
+        </form>
+    </div>
+</div>

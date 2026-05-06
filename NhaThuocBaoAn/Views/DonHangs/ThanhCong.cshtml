@@ -1,0 +1,81 @@
+﻿@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <title>Đặt hàng thành công</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100 flex items-center justify-center h-screen">
+
+    <!-- POPUP -->
+    <div class="bg-white rounded-2xl shadow-xl p-8 text-center w-[350px] animate-scale">
+
+        <!-- ICON CHECK -->
+        <div class="flex justify-center mb-4">
+            <div class="w-20 h-20 rounded-full bg-green-100 flex items-center justify-center">
+                <svg class="w-12 h-12 text-green-500 animate-check"
+                     fill="none" stroke="currentColor" stroke-width="4"
+                     viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                          d="M5 13l4 4L19 7" />
+                </svg>
+            </div>
+        </div>
+
+        <!-- TEXT -->
+        <h2 class="text-2xl font-bold text-gray-800 mb-2">
+            Đặt hàng thành công 🎉
+        </h2>
+
+        <p class="text-gray-500 mb-6">
+            Đơn hàng của bạn đã được ghi nhận.
+        </p>
+
+        <!-- BUTTON -->
+        <a href="/SanPhams/TrangChu"
+           class="block w-full bg-green-500 hover:bg-green-600 text-white font-bold py-3 rounded-xl transition">
+            Quay lại trang chủ
+        </a>
+
+    </div>
+
+    <!-- ANIMATION -->
+    <style>
+        /* scale popup */
+        .animate-scale {
+            animation: scaleUp 0.4s ease;
+        }
+
+        @@keyframes scaleUp {
+            from {
+                transform: scale(0.7);
+                opacity: 0;
+            }
+
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        /* check animation */
+        .animate-check {
+            stroke-dasharray: 50;
+            stroke-dashoffset: 50;
+            animation: draw 0.6s ease forwards;
+        }
+
+        @@keyframes draw {
+            to {
+                stroke-dashoffset: 0;
+            }
+        }
+    </style>
+
+</body>
+</html>

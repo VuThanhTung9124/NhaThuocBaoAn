@@ -1,0 +1,468 @@
+﻿@model List<NhaThuocBaoAn.Models.HoSoSucKhoe>
+
+@{
+   
+    Layout = null;
+    
+        var data_LaySanPham = Session["LaySanPham"] as List<NhaThuocBaoAn.Models.GioHangChiTiet>;
+
+
+        if (data_LaySanPham == null || data_LaySanPham.Count == 0)
+        {
+            <script>
+                alert("Không có sản phẩm!");
+                window.location.href = "/SanPhams/TrangChu";
+            </script>
+            return;
+        }
+
+        Layout = null;
+    
+}
+
+
+<!DOCTYPE html>
+
+<html class="light" lang="vi">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Thanh toán - Nhà thuốc Diên Khang</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700;800;900&amp;display=swap"
+          rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+          rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+          rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#1152d4",
+                        "navy-dark": "#0a2e7a",
+                        "sky-blue": "#e0f2fe",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101622",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+</head>
+
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 antialiased">
+    <header class="sticky top-0 z-50 w-full bg-white dark:bg-background-dark border-b border-slate-200 dark:border-slate-800 px-4 md:px-10 lg:px-40 py-3 shadow-sm">
+        <div class="max-w-[1280px] mx-auto flex items-center justify-between gap-4 md:gap-8">
+            <!-- Logo & Branding -->
+            <a class="flex items-center gap-3 shrink-0 group" href="/">
+                <div class="size-20 rounded-2xl overflow-hidden transform group-hover:scale-105 transition-all">
+                    <img src="@Url.Content("~/Image/Logo/logo.png")"
+                         alt="Nhà thuốc Bảo An"
+                         class="w-full h-full object-cover" />
+                </div>
+                <div class="flex-col hidden sm:flex">
+                    <span class="text-[9px] text-slate-400 font-extrabold uppercase tracking-[0.3em]">Nhà thuốc</span>
+                    <h1 class="text-primary text-2xl font-black leading-none tracking-tight"
+                        style="font-family: 'Playfair Display', Georgia, serif; letter-spacing: -0.02em;">
+                        Bảo An
+                    </h1>
+                </div>
+            </a>
+            <form action="/SanPhams/TimKiem" method="get" class="flex-1 max-w-2xl">
+                <div class="relative group">
+                    <div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-slate-400">
+                        <span class="material-symbols-outlined text-xl">search</span>
+                    </div>
+                    <input type="text"
+                           name="timKiemSanPham"
+                           value="@ViewBag.TenSanPhamTimKiem"
+                           onchange="this.form.submit()"
+                           placeholder="Tìm tên thuốc, thực phẩm chức năng, thiết bị y tế..."
+                           class="block w-full p-2.5 pl-10 text-sm text-slate-900 border border-slate-200 rounded-xl bg-slate-50 focus:ring-primary focus:border-primary dark:bg-slate-800 dark:border-slate-700 dark:placeholder-slate-400 dark:text-white" />
+                </div>
+            </form>
+            <!-- Action Icons -->
+            <div class="flex items-center gap-4 md:gap-6 shrink-0">
+                <!-- Notification -->
+                <form method="get" action="/SanPhams/DanhChoKhachHang">
+                    <button type="submit" name="option" value="thong_bao" class="relative p-2 text-slate-500 hover:text-primary transition-colors">
+                        <span class="material-symbols-outlined text-2xl">notifications</span>
+                        <span class="absolute top-1 right-1.5 size-4 bg-red-500 text-white text-[10px] font-bold rounded-full flex items-center justify-center border-2 border-white">2</span>
+                    </button>
+                </form>
+
+                <!-- User Profile -->
+                @{
+                    if (Session["UserID"] == null)
+                    {
+                        <!-- Order -->
+                        <a href="/NguoiDungs/DangNhap" class="relative p-2 text-slate-500 hover:text-primary transition-colors">
+                            <span class="material-symbols-outlined text-2xl">package_2</span>
+                            <span class="absolute top-1 right-1.5 size-4 bg-red-500 text-white text-[10px] font-bold rounded-full flex items-center justify-center border-2 border-white">0</span>
+                        </a>
+                        <!-- Cart -->
+                        <a href="/NguoiDungs/DangNhap" class="relative p-2 text-slate-500 hover:text-primary transition-colors">
+                            <span class="material-symbols-outlined text-2xl">shopping_cart</span>
+                            <span class="absolute top-1 right-1.5 size-4 bg-red-500 text-white text-[10px] font-bold rounded-full flex items-center justify-center border-2 border-white">0</span>
+                        </a>
+                        <a href="/NguoiDungs/DangNhap" class="flex items-center gap-3 pl-2 border-l border-slate-200 dark:border-slate-800">
+                            <div class="hidden lg:flex flex-col items-end">
+                                <span class="text-[10px] text-slate-400 font-semibold uppercase tracking-wider">
+                                    Thành
+                                    viên
+                                </span>
+                                <span class="text-sm font-bold text-slate-700 dark:text-slate-200">
+                                    Đăng nhập ngay
+                                </span>
+                            </div>
+                            <div class="size-10 rounded-full bg-primary/10 flex items-center justify-center text-primary cursor-pointer hover:bg-primary hover:text-white transition-all">
+                                <span class="material-symbols-outlined text-2xl">account_circle</span>
+                            </div>
+                        </a>
+                    }
+                    else
+                    {
+                        <!-- Order -->
+                        <a href="/DonHangs/XemDonHang" class="relative p-2 text-slate-500 hover:text-primary transition-colors">
+                            <span class="material-symbols-outlined text-2xl">package_2</span>
+                            <span class="absolute top-1 right-1.5 size-4 bg-red-500 text-white text-[10px] font-bold rounded-full flex items-center justify-center border-2 border-white">@Session["SoLuongDonHang"]</span>
+                        </a>
+                        <!-- Cart -->
+                        <a href="/GioHangs/ThemGioHang" class="relative p-2 text-slate-500 hover:text-primary transition-colors">
+                            <span class="material-symbols-outlined text-2xl">shopping_cart</span>
+                            <span class="absolute top-1 right-1.5 size-4 bg-red-500 text-white text-[10px] font-bold rounded-full flex items-center justify-center border-2 border-white">@Session["SoLuongGioHang"]</span>
+                        </a>
+                        <a href="/NguoiDungs/DangNhap" class="flex items-center gap-3 pl-2 border-l border-slate-200 dark:border-slate-800">
+                            <div class="hidden lg:flex flex-col items-end">
+                                <span class="text-[10px] text-slate-400 font-semibold uppercase tracking-wider">
+                                    Thành
+                                    viên
+                                </span>
+                                <span class="text-sm font-bold text-slate-700 dark:text-slate-200">
+                                    Xin chào, @Session["UserName"]
+                                </span>
+                            </div>
+                            <div class="size-10 rounded-full bg-primary/10 flex items-center justify-center text-primary cursor-pointer hover:bg-primary hover:text-white transition-all">
+                                <span class="material-symbols-outlined text-2xl">account_circle</span>
+                            </div>
+                        </a>
+                    }
+                }
+
+
+            </div>
+        </div>
+        <!-- Secondary Nav -->
+        <nav class="hidden md:flex items-center justify-center gap-8 mt-3 py-2 border-t border-slate-100 dark:border-slate-800">
+            <a class="text-sm font-semibold text-primary hover:opacity-80 transition-opacity" href="#">Sản phẩm</a>
+            <a class="text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-primary transition-colors"
+               href="#">Khuyến mãi</a>
+            <a class="text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-primary transition-colors"
+               href="#">Cẩm nang sức khỏe</a>
+            <a class="text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-primary transition-colors"
+               href="#">Hệ thống nhà thuốc</a>
+            <a class="text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-primary transition-colors"
+               href="#">Liên hệ</a>
+        </nav>
+    </header>
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <nav class="flex mb-6 text-sm font-medium text-slate-500 dark:text-slate-400">
+            <a class="hover:text-primary" href="#">Trang chủ</a>
+            <span class="mx-2 text-slate-300">/</span>
+            <a class="hover:text-primary" href="#">Giỏ hàng</a>
+            <span class="mx-2 text-slate-300">/</span>
+            <span class="text-slate-900 dark:text-white">Thanh toán</span>
+        </nav>
+        <h2 class="text-3xl font-black text-slate-900 dark:text-white mb-8 tracking-tight">Thanh toán đơn hàng</h2>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+            <form action="/DonHangs/DatHang" method="post" class="contents">
+
+                <div class="lg:col-span-7 space-y-6">
+                    <section class="bg-white dark:bg-zinc-900 p-6 rounded-xl border border-slate-200 dark:border-zinc-800 shadow-sm">
+                        <div class="flex items-center gap-2 mb-6 border-b border-slate-100 dark:border-zinc-800 pb-4">
+                            <span class="material-symbols-outlined text-primary">local_shipping</span>
+                            <h3 class="text-lg font-bold">Thông tin giao hàng</h3>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="col-span-1 md:col-span-1">
+                                <label for="ten_nguoi_nhan" class="block text-sm font-semibold mb-1.5">Họ và tên</label>
+                                <input name="ten_nguoi_nhan" class="w-full px-4 py-2.5 rounded-lg border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 focus:ring-2 focus:ring-primary/20 focus:border-primary"
+                                       type="text" placeholder="Nguyen Van A" />
+                            </div>
+                            <div class="col-span-1 md:col-span-1">
+                                <label for="so_dien_thoai" class="block text-sm font-semibold mb-1.5">Số điện thoại</label>
+                                <input type="text" name="so_dien_thoai" class="w-full px-4 py-2.5 rounded-lg border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 focus:ring-2 focus:ring-primary/20 focus:border-primary"
+                                       placeholder="090x xxx xxx" />
+                            </div>
+                            <div class="col-span-1">
+                                <label for="tinh_thanh" class="block text-sm font-semibold mb-1.5">Tỉnh / Thành phố</label>
+                                <input type="text" name="tinh_thanh" class="w-full px-4 py-2.5 rounded-lg border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 focus:ring-2 focus:ring-primary/20 focus:border-primary appearance-none" />
+
+                            </div>
+                            <div class="col-span-1">
+                                <label for="quan_huyen" class="block text-sm font-semibold mb-1.5">Quận / Huyện</label>
+                                <input type="text" name="quan_huyen" class="w-full px-4 py-2.5 rounded-lg border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 focus:ring-2 focus:ring-primary/20 focus:border-primary appearance-none">
+                            </div>
+                            <div class="col-span-1">
+                                <label for="phuong_xa" class="block text-sm font-semibold mb-1.5">Phường / Xã</label>
+                                <input type="text" name="phuong_xa" class="w-full px-4 py-2.5 rounded-lg border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 focus:ring-2 focus:ring-primary/20 focus:border-primary appearance-none">
+
+                            </div>
+                            <div class="col-span-1">
+                                <label for="dia_chi_cu_the" class="block text-sm font-semibold mb-1.5">Địa chỉ cụ thể</label>
+                                <input name="dia_chi_cu_the" class="w-full px-4 py-2.5 rounded-lg border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 focus:ring-2 focus:ring-primary/20 focus:border-primary"
+                                       placeholder="Số nhà, tên đường..." type="text" />
+                            </div>
+                        </div>
+                    </section>
+                    <section class="bg-white dark:bg-zinc-900 p-6 rounded-xl border border-slate-200 dark:border-zinc-800 shadow-sm">
+                        <div class="flex items-center gap-2 mb-6 border-b border-slate-100 dark:border-zinc-800 pb-4">
+                            <span class="material-symbols-outlined text-primary">payments</span>
+                            <h3 class="text-lg font-bold">Phương thức thanh toán</h3>
+                        </div>
+                        <div class="space-y-3">
+                            <label class="flex items-center p-4 border border-slate-200 dark:border-zinc-700 rounded-xl cursor-pointer hover:bg-slate-50 dark:hover:bg-zinc-800 transition-colors group">
+                                <input type="radio" name="phuong_thuc_thanh_toan" value="COD" class="w-5 h-5 text-primary border-slate-300 focus:ring-primary" />
+                                <div class="ml-4 flex items-center gap-3">
+                                    <span class="material-symbols-outlined text-slate-500 group-hover:text-primary">local_shipping</span>
+                                    <span class="font-medium">Thanh toán khi nhận hàng (COD)</span>
+                                </div>
+                            </label>
+                            <label class="flex items-center p-4 border border-slate-200 dark:border-zinc-700 rounded-xl cursor-pointer hover:bg-slate-50 dark:hover:bg-zinc-800 transition-colors group">
+                                <input type="radio" name="phuong_thuc_thanh_toan" value="BANK" class="w-5 h-5 text-primary border-slate-300 focus:ring-primary" />
+                                <div class="ml-4 flex items-center gap-3">
+                                    <span class="material-symbols-outlined text-slate-500 group-hover:text-primary">account_balance</span>
+                                    <span class="font-medium">Thanh toán qua chuyển khoản ngân hàng</span>
+                                </div>
+                            </label>
+                        </div>
+                    </section>
+                </div>
+                <div class="lg:col-span-5 space-y-6">
+                    <section class="bg-white dark:bg-zinc-900 rounded-xl border border-slate-200 dark:border-zinc-800 shadow-sm overflow-hidden">
+                        <div class="p-6 border-b border-slate-100 dark:border-zinc-800">
+                            <div class="flex items-center gap-2 mb-4">
+                                <span class="material-symbols-outlined text-primary">shopping_bag</span>
+                                <h3 class="text-lg font-bold">Sản phẩm của bạn</h3>
+                            </div>
+                            <div class="space-y-4">
+                                @{
+                                    decimal tongTien = 0;
+                                }
+
+                                @foreach (var item_ghoHangChiTiet in data_LaySanPham)
+                                {
+
+                                    var anh = item_ghoHangChiTiet.SanPhamChiTiet.SanPham.HinhAnhs.FirstOrDefault();
+                                    var thanhTien = item_ghoHangChiTiet.SanPhamChiTiet.gia * item_ghoHangChiTiet.soLuong;
+
+
+                                    <div class="flex gap-4">
+                                        <div class="w-20 h-20 rounded-lg bg-slate-100 dark:bg-zinc-800 overflow-hidden shrink-0 border border-slate-200 dark:border-zinc-700">
+                                            <img class="w-full h-full object-cover"
+                                                 src="@(anh != null ? Url.Content("~/Image/SanPham/" + anh.duongDan) : Url.Content("~/Image/no-image.png"))"
+                                                 alt="@item_ghoHangChiTiet.SanPhamChiTiet.SanPham.tenSanPham" />
+                                        </div>
+                                        <div class="flex-1">
+                                            <h4 class="text-sm font-bold line-clamp-2 leading-tight mb-1">
+                                                @item_ghoHangChiTiet.SanPhamChiTiet.SanPham.tenSanPham
+                                            </h4>
+                                            <div class="flex gap-2 text-[10px] mb-1">
+                                                <span class="px-1.5 py-0.5 bg-slate-100 dark:bg-zinc-800 text-slate-600 dark:text-slate-400 rounded">
+                                                    @item_ghoHangChiTiet.SanPhamChiTiet.SanPham.DonViTinh.tenDonVi
+                                                </span>
+                                                <span class="px-1.5 py-0.5 bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 rounded">
+                                                    @item_ghoHangChiTiet.SanPhamChiTiet.Size.tenSize
+                                                </span>
+                                            </div>
+                                            <div class="flex justify-between items-end mt-1">
+                                                <div class="text-slate-500 text-sm">Số lượng: @item_ghoHangChiTiet.soLuong</div>
+                                                <div class="text-primary font-bold">@($"{(decimal)(item_ghoHangChiTiet.SanPhamChiTiet.gia * item_ghoHangChiTiet.soLuong):N0}".Replace(",", "."))đ</div>
+                                            </div>
+                                            <div>
+                                                Doi tuong su dung: 
+                                                <select name="id_user_hssk">
+                                                    @foreach(var item_hssk in Model)
+                {
+                    <option value="@item_hssk.id">@item_hssk.hoTen</option>
+                }
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    tongTien += (decimal)(item_ghoHangChiTiet.SanPhamChiTiet.gia * item_ghoHangChiTiet.soLuong);
+                                }
+                            </div>
+                        </div>
+                        <div class="p-6 space-y-6">
+                            <div class="flex gap-2">
+                                <input name="maGiamGia" class="flex-1 px-4 py-2 text-sm rounded-lg border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 focus:ring-2 focus:ring-primary/20 focus:border-primary"
+                                       placeholder="Nhập mã giảm giá" type="text" value="@ViewBag.MaGiamGia" />
+
+                                <button name="action" value="apMaGiamGia" class="px-4 py-2 bg-slate-100 dark:bg-zinc-800 hover:bg-slate-200 dark:hover:bg-zinc-700 text-slate-700 dark:text-slate-300 font-bold rounded-lg transition-colors text-sm">
+                                    Áp
+                                    dụng
+                                </button>
+                            </div>
+                            @if (ViewBag.ErrorMaGiamGia != null)
+                            {
+                                <p class="mt-2 text-sm text-red-500 flex items-center gap-1">
+                                    <span class="material-symbols-outlined text-sm">error</span>
+                                    @ViewBag.ErrorMaGiamGia
+                                </p>
+                            }
+                            @if (ViewBag.ErrorMaGiamGiaThanhCong != null)
+                            {
+                                <p class="mt-2 text-sm text-green-600 flex items-center gap-1">
+                                    <span class="material-symbols-outlined text-sm">check_circle</span>
+                                    @ViewBag.ErrorMaGiamGiaThanhCong
+                                </p>
+                            }
+                            <div class="space-y-3 pt-4 border-t border-slate-100 dark:border-zinc-800">
+                                <div class="flex justify-between text-sm text-slate-600 dark:text-slate-400">
+                                    <span>Tạm tính</span>
+                                    <span>@($"{tongTien:N0}".Replace(",", "."))đ</span>
+                                </div>
+                                <div class="flex justify-between text-sm text-slate-600 dark:text-slate-400">
+                                    <span>Phí vận chuyển</span>
+                                    <span>30.000đ</span>
+                                </div>
+                                <div class="flex justify-between text-sm text-slate-600 dark:text-slate-400">
+                                    <span>Giảm giá</span>
+                                    <span class="text-green-500">
+                                        -@($"{(decimal)(Session["TienGiam"] ?? 0m):N0}".Replace(",", "."))đ
+                                    </span>
+                                </div>
+                                @*<div class="flex justify-between items-center pt-3 border-t border-slate-100 dark:border-zinc-800">
+                                        <span class="text-lg font-bold">Tổng cộng</span>
+                                        <span class="text-2xl font-black text-primary">
+                                            @($"{tongTien - (decimal)(Session["TienGiam"] ?? 0m):N0}".Replace(",", "."))đ
+                                        </span>
+                                    </div>*@
+                                <div class="flex justify-between items-center pt-3 border-t border-slate-100 dark:border-zinc-800">
+                                    <span class="text-lg font-bold">Tổng cộng</span>
+                                    <span class="text-2xl font-black text-primary">@((tongTien + 30000 - ((decimal?)Session["TienGiam"] ?? 0m)).ToString("N0").Replace(",", ".")) đ</span>
+                                </div>
+                            </div>
+                            <button type="submit" name="action" value="datHang" class="w-full py-4 bg-primary hover:bg-primary/90 text-white font-extrabold text-lg rounded-xl shadow-lg shadow-primary/20 transition-all transform hover:-translate-y-0.5 active:translate-y-0">
+                                ĐẶT HÀNG NGAY
+                            </button>
+                        </div>
+                    </section>
+                    <div class="grid grid-cols-1 gap-3">
+                        <div class="flex items-center gap-3 p-3 bg-white dark:bg-zinc-900 rounded-lg border border-slate-200 dark:border-zinc-800">
+                            <div class="w-10 h-10 rounded-full bg-blue-50 dark:bg-blue-900/20 flex items-center justify-center shrink-0">
+                                <span class="material-symbols-outlined text-blue-600 text-xl">verified_user</span>
+                            </div>
+                            <div class="text-xs">
+                                <p class="font-bold">Bảo mật thông tin</p>
+                                <p class="text-slate-500">Mọi thông tin của bạn được mã hóa an toàn.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3 p-3 bg-white dark:bg-zinc-900 rounded-lg border border-slate-200 dark:border-zinc-800">
+                            <div class="w-10 h-10 rounded-full bg-blue-50 dark:bg-blue-900/20 flex items-center justify-center shrink-0">
+                                <span class="material-symbols-outlined text-blue-600 text-xl">history</span>
+                            </div>
+                            <div class="text-xs">
+                                <p class="font-bold">Đổi trả 30 ngày</p>
+                                <p class="text-slate-500">Dễ dàng hoàn trả sản phẩm nếu gặp lỗi.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3 p-3 bg-white dark:bg-zinc-900 rounded-lg border border-slate-200 dark:border-zinc-800">
+                            <div class="w-10 h-10 rounded-full bg-blue-50 dark:bg-blue-900/20 flex items-center justify-center shrink-0">
+                                <span class="material-symbols-outlined text-blue-600 text-xl">workspace_premium</span>
+                            </div>
+                            <div class="text-xs">
+                                <p class="font-bold">Sản phẩm chính hãng</p>
+                                <p class="text-slate-500">Cam kết nguồn gốc rõ ràng, đạt chuẩn GPP.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </main>
+    <footer class="bg-navy-dark text-white pt-16 pb-8 px-4 md:px-10 lg:px-40 mt-12">
+        <div class="max-w-[1280px] mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+            <div class="space-y-6">
+                <div class="flex items-center gap-2">
+                    <div class="size-10 bg-white rounded-lg flex items-center justify-center text-primary">
+                        <span class="material-symbols-outlined text-2xl">medical_services</span>
+                    </div>
+                    <h2 class="text-xl font-extrabold tracking-tight">Bảo An</h2>
+                </div>
+                <p class="text-sky-blue/70 text-sm leading-relaxed">
+                    Nhà thuốc Bảo An tự hào là đối tác chăm sóc
+                    sức khỏe tin cậy của hàng triệu gia đình Việt. Chúng tôi luôn nỗ lực vì cuộc sống khỏe mạnh hơn.
+                </p>
+                <div class="flex gap-4">
+                    <a class="size-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-primary transition-colors"
+                       href="#">
+                        <span class="material-symbols-outlined">public</span>
+                    </a>
+                    <a class="size-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-primary transition-colors"
+                       href="#">
+                        <span class="material-symbols-outlined">alternate_email</span>
+                    </a>
+                </div>
+            </div>
+            <div>
+                <h3 class="text-lg font-bold mb-6">Liên hệ</h3>
+                <ul class="space-y-4 text-sky-blue/70 text-sm">
+                    <li class="flex gap-3">
+                        <span class="material-symbols-outlined text-primary">location_on</span>
+                        thôn Cự Trữ, xã Ninh Giang, tỉnh Ninh Bình
+                    </li>
+                    <li class="flex gap-3">
+                        <span class="material-symbols-outlined text-primary">call</span>
+                        0344888302 (Miễn phí)
+                    </li>
+                    <li class="flex gap-3">
+                        <span class="material-symbols-outlined text-primary">mail</span>
+                        nhathuocbaoan@gmail.com
+                    </li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="text-lg font-bold mb-6">Chính sách</h3>
+                <ul class="space-y-4 text-sky-blue/70 text-sm">
+                    <li><a class="hover:text-white transition-colors" href="#">Chính sách vận chuyển</a></li>
+                    <li><a class="hover:text-white transition-colors" href="#">Chính sách đổi trả</a></li>
+                    <li><a class="hover:text-white transition-colors" href="#">Bảo mật thông tin</a></li>
+                    <li><a class="hover:text-white transition-colors" href="#">Điều khoản sử dụng</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="text-lg font-bold mb-6">Đăng ký nhận tin</h3>
+                <p class="text-sky-blue/70 text-sm mb-4">
+                    Nhận ưu đãi và kiến thức sức khỏe mới nhất từ chúng tôi.
+                </p>
+                <div class="flex">
+                    <input class="bg-white/10 border-none rounded-l-xl text-sm w-full placeholder:text-sky-blue/40 focus:ring-1 focus:ring-primary"
+                           placeholder="Email của bạn" type="email" />
+                    <button class="bg-primary px-4 rounded-r-xl hover:bg-primary/80 transition-colors">
+                        <span class="material-symbols-outlined">send</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="max-w-[1280px] mx-auto pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-sky-blue/40">
+            <p>© 2026 Nhà thuốc Bảo An. All rights reserved.</p>
+            <div class="flex gap-4">
+                <span>GCNĐKKD số 0123456789 do Sở KH&amp;ĐT Ninh Bình cấp</span>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>

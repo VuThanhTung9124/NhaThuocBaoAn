@@ -1,0 +1,107 @@
+﻿@model List<NhaThuocBaoAn.Models.NguoiDung>
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var stt = 1;
+}
+
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+    tailwind.config = {
+        theme: { extend: { colors: { primary: "#00288e" } } }
+    }
+</script>
+
+<div class="p-8 bg-surface">
+
+   
+
+    <!-- FILTER -->
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-4 mb-6">
+
+        <!-- SEARCH -->
+        <form action="@Url.Action("TimKiem","QuanLyTaiKhoan")" method="post"
+              class="md:col-span-7 bg-white p-1 rounded-xl shadow-sm border flex items-center">
+            <span class="material-symbols-outlined text-slate-400 ml-4">search</span>
+            <input type="text" name="tuKhoa" value="@ViewBag.TuKhoa"
+                   placeholder="Tìm kiếm theo email, số điện thoại"
+                   class="w-full border-none focus:ring-0 text-sm px-3 py-3" />
+        </form>
+
+        <!-- FILTER TRẠNG THÁI -->
+        <div class="md:col-span-3">
+            <form action="@Url.Action("LocTrangThai","QuanLyTaiKhoan")" method="post">
+                <select name="trangThai"
+                        class="w-full bg-white border rounded-xl py-3.5 text-sm text-slate-600 shadow-sm"
+                        onchange="this.form.submit()">
+                    <option value="all" @(ViewBag.TrangThai == null || ViewBag.TrangThai == "all" ? "selected" : "")>Tất cả trạng thái</option>
+                    <option value="hoatDong" @(ViewBag.TrangThai == "hoatDong" ? "selected" : "")>Hoạt động</option>
+                    <option value="khoa" @(ViewBag.TrangThai == "khoa" ? "selected" : "")>Khóa tài khoản</option>
+                </select>
+            </form>
+        </div>
+
+    </div>
+
+    <!-- TABLE -->
+    <div class="bg-white rounded-2xl shadow-sm overflow-hidden border">
+        <table class="w-full text-left border-collapse">
+
+            <thead>
+                <tr class="bg-primary text-white">
+                    <th class="px-6 py-4 text-xs font-bold uppercase text-center w-12">STT</th>
+                    <th class="px-6 py-4 text-xs font-bold uppercase">Họ và tên</th>
+                    <th class="px-6 py-4 text-xs font-bold uppercase">Email</th>
+                    <th class="px-6 py-4 text-xs font-bold uppercase">Số điện thoại</th>
+                    <th class="px-6 py-4 text-xs font-bold uppercase">Trạng thái</th>
+
+                </tr>
+            </thead>
+
+            <tbody class="divide-y">
+                @foreach (var item in Model)
+                {
+                    <tr class="hover:bg-slate-50 transition">
+
+                        <td class="px-6 py-4 text-center text-slate-400">@stt</td>
+
+                        <!-- HỌ TÊN + AVATAR -->
+                        <td class="px-6 py-4">
+                            <div class="flex items-center gap-3">
+                                
+                                <span class="font-semibold text-slate-800">@item.hoTen</span>
+                            </div>
+                        </td>
+
+                        <td class="px-6 py-4 text-slate-500 text-sm">@item.email</td>
+
+                        <td class="px-6 py-4 text-slate-500 text-sm">@item.soDienThoai</td>
+
+                        <!-- TRẠNG THÁI -->
+                        <td class="px-6 py-4">
+                            <form action="@Url.Action("CapNhatTrangThai","QuanLyTaiKhoan")" method="post">
+                                <input type="hidden" name="id" value="@item.id" />
+                                <select name="trangThai" onchange="this.form.submit()"
+                                        class="border rounded-lg py-1.5 px-2 text-xs @(item.trangThai == true ? "bg-green-50 text-green-700 border-green-200" : "bg-red-50 text-red-700 border-red-200")">
+                                    @if (item.trangThai == true)
+                                    {
+                                        <option value="true" selected>Hoạt động</option>
+                                        <option value="false">Khóa tài khoản</option>
+                                    }
+                                    else
+                                    {
+                                        <option value="true">Hoạt động</option>
+                                        <option value="false" selected>Khóa tài khoản</option>
+                                    }
+                                </select>
+                            </form>
+                        </td>
+
+                      
+                    </tr>
+                    stt++;
+                }
+            </tbody>
+        </table>
+    </div>
+
+</div>

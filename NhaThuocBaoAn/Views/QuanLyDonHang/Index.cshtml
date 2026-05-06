@@ -1,0 +1,110 @@
+﻿@model List<NhaThuocBaoAn.Models.DonHang>
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    int vi_tri = 1;
+    var trangThaiList = ViewBag.TrangThaiDonHang as List<NhaThuocBaoAn.Models.TrangThaiDonHang>;
+}
+
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+    tailwind.config = {
+        theme: { extend: { colors: { primary: "#00288e" } } }
+    }
+</script>
+
+<div class="p-8">
+
+    <!-- HEADER -->
+    <div class="flex items-center justify-between mb-8">
+        <h1 class="text-2xl font-extrabold text-slate-800">Quản lý đơn hàng</h1>
+    </div>
+
+    <!-- FILTER -->
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-4 mb-6">
+
+        <!-- SEARCH -->
+        <form action="/QuanLyDonHang/TimKiem" method="post"
+              class="md:col-span-8 bg-white p-1 rounded-xl shadow-sm border flex items-center">
+            <span class="material-symbols-outlined text-slate-400 ml-4">search</span>
+            <input type="text" name="tuKhoa" value="@ViewBag.TuKhoa"
+                   placeholder="Tìm kiếm theo mã đơn, khách hàng..."
+                   class="w-full border-none focus:ring-0 text-sm px-3 py-3" />
+        </form>
+
+    </div>
+
+    <!-- TABLE -->
+    <div class="bg-white rounded-2xl shadow-sm overflow-hidden border">
+        <table class="w-full text-left border-collapse">
+
+            <thead>
+                <tr class="bg-primary text-white">
+                    <th class="px-6 py-4 text-xs font-bold uppercase text-center w-12">STT</th>
+                    <th class="px-6 py-4 text-xs font-bold uppercase">Mã đơn hàng</th>
+                    <th class="px-6 py-4 text-xs font-bold uppercase">Khách hàng</th>
+                    <th class="px-6 py-4 text-xs font-bold uppercase">Tổng tiền</th>
+                    <th class="px-6 py-4 text-xs font-bold uppercase">Trạng thái</th>
+                    <th class="px-6 py-4 text-xs font-bold uppercase text-right">Thao tác</th>
+                </tr>
+            </thead>
+
+            <tbody class="divide-y">
+                @foreach (var item in Model)
+                {
+                    <tr class="hover:bg-slate-50 transition">
+
+                        <!-- STT -->
+                        <td class="px-6 py-4 text-center text-slate-400">@vi_tri</td>
+
+                        <!-- MÃ ĐƠN -->
+                        <td class="px-6 py-4 font-bold text-slate-800">
+                            #@(item.NguoiDung.id)@(item.id)
+                        </td>
+
+                        <!-- KHÁCH HÀNG -->
+                        <td class="px-6 py-4 text-slate-700">
+                            @item.DiaChi.tenNguoiNhan
+                        </td>
+
+                        <!-- TỔNG TIỀN -->
+                        <td class="px-6 py-4 font-semibold text-slate-800">
+                            @String.Format("{0:N0}đ", item.tongTien)
+                        </td>
+
+                        <!-- TRẠNG THÁI -->
+                        <td class="px-6 py-4">
+                            <form method="post" action="/QuanLyDonHang/CapNhatTrangThai">
+                                <input type="hidden" name="donHangId" value="@item.id" />
+                                <select name="trangThaiId" onchange="this.form.submit()"
+                                        class="border rounded-lg py-1.5 px-2 text-xs text-slate-600 bg-slate-50 hover:bg-slate-100 transition cursor-pointer">
+                                    @foreach (var tt in trangThaiList)
+                                    {
+                                        <option value="@tt.id" @(tt.id == item.trangThaiId ? "selected" : "")>
+                                            @tt.tenTrangThai
+                                        </option>
+                                    }
+                                </select>
+                            </form>
+                        </td>
+
+                        <!-- THAO TÁC -->
+                        <td class="px-6 py-4 text-right">
+                            <a href="@Url.Action("XemChiTiet", "QuanLyDonHang", new { id = item.id })"
+                               class="w-8 h-8 rounded-full inline-flex items-center justify-center text-slate-400 hover:bg-blue-100 hover:text-blue-600 transition">
+                                <span class="material-symbols-outlined text-lg">visibility</span>
+                            </a>
+                        </td>
+
+                    </tr>
+                    vi_tri++;
+                }
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+@if (ViewBag.DonHang != null)
+{
+    @Html.Partial("_XemDonHang", (NhaThuocBaoAn.Models.DonHang)ViewBag.DonHang)
+}

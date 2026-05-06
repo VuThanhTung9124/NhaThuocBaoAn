@@ -1,0 +1,518 @@
+﻿<style>
+    #acWidget {
+        position: fixed;
+        bottom: 24px;
+        right: 24px;
+        z-index: 9999;
+        font-family: 'Inter',sans-serif;
+    }
+
+    #acBtn {
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        background: #1e40af;
+        border: none;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 4px 16px rgba(30,64,175,.4);
+        transition: transform .2s;
+        position: relative;
+    }
+
+        #acBtn:hover {
+            transform: scale(1.08);
+        }
+
+        #acBtn svg {
+            width: 24px;
+            height: 24px;
+            fill: white;
+        }
+
+    #acDot {
+        position: absolute;
+        top: -2px;
+        right: -2px;
+        min-width: 18px;
+        height: 18px;
+        background: #ef4444;
+        border-radius: 9px;
+        border: 2px solid white;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        font-size: 10px;
+        font-weight: 700;
+        color: white;
+        padding: 0 3px;
+    }
+
+    #acPanel {
+        position: absolute;
+        bottom: 68px;
+        right: 0;
+        width: 700px;
+        height: 480px;
+        background: #fff;
+        border-radius: 16px;
+        border: 1px solid #e2e8f0;
+        display: none;
+        overflow: hidden;
+        box-shadow: 0 8px 40px rgba(0,0,0,.18);
+    }
+
+        #acPanel.open {
+            display: flex;
+        }
+
+    /* Sidebar danh sách user */
+    #acSide {
+        width: 230px;
+        border-right: 1px solid #e2e8f0;
+        display: flex;
+        flex-direction: column;
+        background: #f8fafc;
+        flex-shrink: 0;
+    }
+
+    #acSideHead {
+        padding: 12px 14px;
+        font-weight: 700;
+        font-size: 13px;
+        color: #1e293b;
+        border-bottom: 1px solid #e2e8f0;
+        background: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+        #acSideHead .badge {
+            background: #ef4444;
+            color: white;
+            font-size: 10px;
+            font-weight: 700;
+            border-radius: 8px;
+            padding: 1px 6px;
+            display: none;
+        }
+
+    #acUserList {
+        flex: 1;
+        overflow-y: auto;
+    }
+
+    .ac-user {
+        padding: 10px 14px;
+        cursor: pointer;
+        border-bottom: 0.5px solid #f1f5f9;
+        transition: background .15s;
+        position: relative;
+    }
+
+        .ac-user:hover {
+            background: #eff6ff;
+        }
+
+        .ac-user.active {
+            background: #dbeafe;
+            border-left: 3px solid #1e40af;
+        }
+
+        .ac-user .u-name {
+            font-weight: 600;
+            font-size: 13px;
+            color: #1e293b;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .ac-user .u-prev {
+            font-size: 11px;
+            color: #64748b;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            margin-top: 2px;
+        }
+
+        .ac-user .u-badge {
+            position: absolute;
+            top: 8px;
+            right: 10px;
+            background: #ef4444;
+            color: white;
+            font-size: 10px;
+            font-weight: 700;
+            border-radius: 8px;
+            padding: 1px 5px;
+        }
+
+        .ac-user .u-time {
+            font-size: 10px;
+            color: #94a3b8;
+        }
+
+    #acEmpty {
+        text-align: center;
+        color: #94a3b8;
+        font-size: 12px;
+        padding: 30px 14px;
+    }
+
+    /* Khu vực chat */
+    #acMain {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+    }
+
+    #acMainHead {
+        padding: 12px 16px;
+        border-bottom: 1px solid #e2e8f0;
+        background: #fff;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-shrink: 0;
+    }
+
+        #acMainHead .av {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: #dbeafe;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 12px;
+            color: #1e40af;
+            flex-shrink: 0;
+        }
+
+        #acMainHead .info p {
+            margin: 0;
+            line-height: 1.3;
+        }
+
+        #acMainHead .info .nm {
+            font-weight: 600;
+            font-size: 13px;
+            color: #1e293b;
+        }
+
+        #acMainHead .info .sid {
+            font-size: 11px;
+            color: #94a3b8;
+        }
+
+        #acMainHead .close-btn {
+            margin-left: auto;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 18px;
+            color: #94a3b8;
+        }
+
+    #acMsgs {
+        flex: 1;
+        overflow-y: auto;
+        padding: 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        background: #f8fafc;
+    }
+
+    .ac-row {
+        display: flex;
+        align-items: flex-end;
+        gap: 6px;
+    }
+
+        .ac-row.adm {
+            flex-direction: row-reverse;
+        }
+
+    .ac-bub {
+        max-width: 76%;
+        padding: 8px 12px;
+        border-radius: 14px;
+        font-size: 13px;
+        line-height: 1.5;
+        word-break: break-word;
+    }
+
+        .ac-bub.usr {
+            background: #fff;
+            border: 1px solid #e2e8f0;
+            color: #1e293b;
+            border-bottom-left-radius: 3px;
+        }
+
+        .ac-bub.adm {
+            background: #1e40af;
+            color: white;
+            border-bottom-right-radius: 3px;
+        }
+
+    .ac-time {
+        font-size: 10px;
+        color: #94a3b8;
+        margin: 0 4px 2px;
+    }
+
+    #acFoot {
+        display: flex;
+        gap: 8px;
+        padding: 10px 12px;
+        border-top: 1px solid #e2e8f0;
+        background: #fff;
+        align-items: center;
+    }
+
+        #acFoot input {
+            flex: 1;
+            border: 1px solid #e2e8f0;
+            border-radius: 20px;
+            padding: 7px 14px;
+            font-size: 13px;
+            outline: none;
+            background: #f8fafc;
+        }
+
+            #acFoot input:focus {
+                border-color: #1e40af;
+            }
+
+            #acFoot input:disabled {
+                background: #f1f5f9;
+                cursor: not-allowed;
+            }
+
+        #acFoot button {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: #1e40af;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+            #acFoot button:hover:not(:disabled) {
+                background: #1e3a8a;
+            }
+
+            #acFoot button:disabled {
+                background: #cbd5e1;
+                cursor: not-allowed;
+            }
+
+            #acFoot button svg {
+                width: 16px;
+                height: 16px;
+                fill: white;
+            }
+
+    #acPlaceholder {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        gap: 8px;
+        color: #94a3b8;
+        font-size: 13px;
+    }
+</style>
+
+<div id="acWidget">
+    <button id="acBtn" onclick="acToggle()">
+        <div id="acDot"></div>
+        <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z" /></svg>
+    </button>
+    <div id="acPanel">
+
+        <!-- Sidebar -->
+        <div id="acSide">
+            <div id="acSideHead">
+                <span>Hộp thư <span id="acTotalBadge" class="badge">0</span></span>
+            </div>
+            <div id="acUserList">
+                <div id="acEmpty">Chưa có tin nhắn nào</div>
+            </div>
+        </div>
+
+        <!-- Khu vực chat -->
+        <div id="acMain">
+            <div id="acMainHead">
+                <div class="av" id="acAvatar">?</div>
+                <div class="info">
+                    <p class="nm" id="acChatName">Chọn người dùng</p>
+                    <p class="sid" id="acChatId"></p>
+                </div>
+                <button class="close-btn" onclick="acToggle()">✕</button>
+            </div>
+            <div id="acMsgs">
+                <div id="acPlaceholder">
+                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#cbd5e1" stroke-width="1.5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                    Chọn cuộc hội thoại để bắt đầu
+                </div>
+            </div>
+            <div id="acFoot">
+                <input type="text" id="acInput" placeholder="Nhập tin nhắn trả lời..." onkeydown="if(event.key==='Enter')acSend()" disabled />
+                <button onclick="acSend()" id="acSendBtn" disabled>
+                    <svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" /></svg>
+                </button>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+    (function () {
+        var chatsRef = db.ref('chats');
+        var curUID = null;
+        var curMsgRef = null;
+        var convMap = {};
+        var panelOpen = false;
+
+        window.acToggle = function () {
+            panelOpen = !panelOpen;
+            document.getElementById('acPanel').classList.toggle('open', panelOpen);
+            if (panelOpen) { document.getElementById('acDot').style.display = 'none'; }
+        };
+
+        // Lắng nghe tất cả cuộc trò chuyện
+        chatsRef.on('child_added', function (snap) { onConv(snap.key); });
+        chatsRef.on('child_changed', function (snap) { onConv(snap.key); });
+
+        function onConv(uid) {
+            db.ref('chats/' + uid + '/meta').on('value', function (metaSnap) {
+                var meta = metaSnap.val() || {};
+                convMap[uid] = meta;
+                renderList();
+            });
+        }
+
+        function renderList() {
+            var keys = Object.keys(convMap);
+            var container = document.getElementById('acUserList');
+            var totalUnread = 0;
+
+            if (!keys.length) {
+                container.innerHTML = '<div id="acEmpty">Chưa có tin nhắn nào</div>';
+                return;
+            }
+
+            // Sắp xếp theo thời gian mới nhất
+            keys.sort(function (a, b) { return (convMap[b].lastTime || 0) - (convMap[a].lastTime || 0); });
+
+            totalUnread = keys.reduce(function (s, k) { return s + (parseInt(convMap[k].unreadByAdmin) || 0); }, 0);
+
+            // Badge tổng
+            var badge = document.getElementById('acTotalBadge');
+            if (totalUnread > 0) {
+                badge.style.display = 'inline'; badge.textContent = totalUnread;
+                var dot = document.getElementById('acDot');
+                if (!panelOpen) { dot.style.display = 'flex'; dot.textContent = totalUnread; }
+            } else { badge.style.display = 'none'; }
+
+            container.innerHTML = keys.map(function (uid) {
+                var m = convMap[uid];
+                var name = m.userName || uid;
+                var prev = m.lastMessage || '...';
+                var unread = parseInt(m.unreadByAdmin) || 0;
+                var timeStr = m.lastTime ? fmtTime(m.lastTime) : '';
+                var initials = name.substring(0, 2).toUpperCase();
+                return '<div class="ac-user' + (uid === curUID ? ' active' : '') + '\" onclick=\"acSelect(\'' + uid + '\')\">' +
+                    (unread > 0 ? '<span class="u-badge">' + unread + '</span>' : '') +
+                    '<div style="display:flex;align-items:center;gap:8px;">' +
+                    '<div style="width:28px;height:28px;border-radius:50%;background:#dbeafe;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#1e40af;flex-shrink:0;">' + esc(initials) + '</div>' +
+                    '<div style="min-width:0;">' +
+                    '<div class="u-name">' + esc(name) + '</div>' +
+                    '<div class="u-prev">' + esc(prev) + '</div>' +
+                    '</div></div>' +
+                    '<div class="u-time" style="margin-top:2px;padding-left:36px;">' + timeStr + '</div>' +
+                    '</div>';
+            }).join('');
+        }
+
+        window.acSelect = function (uid) {
+            curUID = uid;
+            var meta = convMap[uid] || {};
+            var name = meta.userName || uid;
+            var initials = name.substring(0, 2).toUpperCase();
+
+            // Cập nhật header
+            document.getElementById('acChatName').textContent = name;
+            document.getElementById('acChatId').textContent = 'ID: ' + uid;
+            document.getElementById('acAvatar').textContent = initials;
+
+            // Enable input
+            document.getElementById('acInput').disabled = false;
+            document.getElementById('acSendBtn').disabled = false;
+            document.getElementById('acInput').focus();
+
+            // Đánh dấu đã đọc
+            db.ref('chats/' + uid + '/meta').update({ unreadByAdmin: 0 });
+
+            // Clear + load tin nhắn
+            var msgBox = document.getElementById('acMsgs');
+            msgBox.innerHTML = '';
+
+            // Hủy listener cũ
+            if (curMsgRef) curMsgRef.off('child_added');
+            curMsgRef = db.ref('chats/' + uid + '/messages');
+            curMsgRef.on('child_added', function (snap) {
+                var d = snap.val();
+                var isAdm = d.fromAdmin === true;
+                var row = document.createElement('div');
+                row.className = 'ac-row' + (isAdm ? ' adm' : '');
+                var t = d.time ? fmtTime(d.time) : '';
+                row.innerHTML = '<div class="ac-bub ' + (isAdm ? 'adm' : 'usr') + '">' + esc(d.message) + '</div>' +
+                    '<span class="ac-time">' + t + '</span>';
+                msgBox.appendChild(row);
+                msgBox.scrollTop = 99999;
+            });
+
+            renderList(); // cập nhật active state
+        };
+
+        window.acSend = function () {
+            if (!curUID) return;
+            var inp = document.getElementById('acInput');
+            var txt = inp.value.trim();
+            if (!txt) return;
+            db.ref('chats/' + curUID + '/messages').push({
+                sender: 'admin',
+                senderName: 'Dược sĩ Bảo An',
+                message: txt,
+                time: Date.now(),
+                fromAdmin: true
+            });
+            db.ref('chats/' + curUID + '/meta').update({ lastMessage: txt, lastTime: Date.now() });
+            db.ref('chats/' + curUID + '/meta/unreadByUser').transaction(function (v) { return (v || 0) + 1; });
+            inp.value = '';
+        };
+
+        function fmtTime(ts) {
+            var d = new Date(ts);
+            var h = d.getHours(); var m = d.getMinutes();
+            return h + ':' + (m < 10 ? '0' + m : m);
+        }
+        function esc(s) { return (s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+    })();
+</script>

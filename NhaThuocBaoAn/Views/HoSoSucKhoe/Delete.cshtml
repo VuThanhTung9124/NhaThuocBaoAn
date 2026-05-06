@@ -1,0 +1,13 @@
+﻿@model NhaThuocBaoAn.Models.HoSoSucKhoe
+
+@{ 
+    Layout = null;
+}
+
+<h4>Ban co muon xoa ho so nguoi dung nay khong</h4>
+<form action="/HoSoSucKhoe/Delete" method="post">
+    <input type="hidden" name="id_xoa_hssk" value="@Model.id" />
+    <button type="submit" name="option" value="huy">Huy</button>
+    <button type="submit" name="option" value="Xoa">Xoa</button>
+</form>
+

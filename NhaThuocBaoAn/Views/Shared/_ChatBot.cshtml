@@ -1,0 +1,204 @@
+﻿<!-- Toggle -->
+<div id="chatToggle"
+     class="fixed bottom-5 right-5 bg-blue-600 text-white p-4 rounded-full shadow-lg cursor-pointer z-50 hover:scale-105 transition">
+    <!-- chat icon -->
+    <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6"
+         fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+              d="M8 10h.01M12 10h.01M16 10h.01M21 12c0 4-4 7-9 7-1.5 0-2.9-.3-4.1-.8L3 20l1.1-3.3C3.4 15.4 3 13.8 3 12c0-4 4-7 9-7s9 3 9 7z" />
+    </svg>
+</div>
+
+<!-- Chat box -->
+<div id="chatBox"
+     class="fixed bottom-20 right-5 w-80 bg-white rounded-2xl shadow-xl hidden flex flex-col overflow-hidden z-50 border">
+
+    <!-- Header -->
+    <div class="bg-blue-600 text-white px-4 py-3 flex justify-between items-center">
+        <div class="flex items-center gap-2">
+            <!-- doctor icon -->
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5"
+                 fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-width="2" d="M12 14v7m0 0H9m3 0h3M5 10a7 7 0 1114 0v4H5v-4z" />
+            </svg>
+            <span class="font-medium text-sm">Tư vấn dược sĩ</span>
+        </div>
+
+        <button onclick="toggleChat()">
+            ✕
+        </button>
+    </div>
+
+    <!-- Content -->
+    <div id="chatContent"
+         class="h-80 p-3 overflow-y-auto text-sm space-y-2 bg-gray-50"></div>
+
+    <!-- Quick -->
+    <div class="px-2 py-2 flex gap-2 flex-wrap border-t">
+        <button onclick="quickMsg('Tôi bị ho')"
+                class="text-xs bg-gray-100 px-2 py-1 rounded-full hover:bg-gray-200">
+            Ho
+        </button>
+        <button onclick="quickMsg('Tôi bị đau đầu')"
+                class="text-xs bg-gray-100 px-2 py-1 rounded-full hover:bg-gray-200">
+            Đau đầu
+        </button>
+        <button onclick="quickMsg('Tôi bị sốt')"
+                class="text-xs bg-gray-100 px-2 py-1 rounded-full hover:bg-gray-200">
+            Sốt
+        </button>
+    </div>
+
+    <!-- Input -->
+    <div class="p-2 border-t flex gap-2 items-center">
+        <input id="userInput"
+               type="text"
+               placeholder="Nhập triệu chứng..."
+               class="flex-1 border rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400" />
+
+        <!-- MIC -->
+        <button onclick="startVoice()"
+                class="p-2 rounded-lg hover:bg-gray-100">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-blue-600"
+                 fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-width="2"
+                      d="M12 1v11m0 0a3 3 0 003-3V5a3 3 0 10-6 0v4a3 3 0 003 3zm0 0v4m-4 0h8" />
+            </svg>
+        </button>
+
+        <!-- Send -->
+        <button onclick="sendMessage()"
+                class="bg-blue-600 text-white px-3 py-2 rounded-lg hover:bg-blue-700 text-sm">
+            Gửi
+        </button>
+    </div>
+</div>
+
+<script>
+    function toggleChat() {
+        document.getElementById("chatBox").classList.toggle("hidden");
+    }
+    document.getElementById("chatToggle").onclick = toggleChat;
+
+    function quickMsg(text) {
+        document.getElementById("userInput").value = text;
+        sendMessage();
+    }
+
+    // 🎤 VOICE
+    function startVoice() {
+        if (!('webkitSpeechRecognition' in window)) {
+            alert("Trình duyệt không hỗ trợ mic");
+            return;
+        }
+
+        let recognition = new webkitSpeechRecognition();
+        recognition.lang = "vi-VN";
+
+        recognition.start();
+
+        document.getElementById("chatToggle").innerHTML = "🎤...";
+
+        recognition.onresult = (e) => {
+            let text = e.results[0][0].transcript;
+            document.getElementById("userInput").value = text;
+            sendMessage();
+        };
+
+        recognition.onend = () => {
+            document.getElementById("chatToggle").innerHTML = "💬";
+        };
+    }
+
+    // 🚀 SEND MESSAGE
+    async function sendMessage() {
+        let input = document.getElementById("userInput");
+        let chat = document.getElementById("chatContent");
+
+        let userText = input.value.trim();
+        if (!userText) return;
+
+        // user bubble
+        chat.innerHTML += `
+    <div class="text-right">
+        <span class="bg-[#2A7F62] text-white px-3 py-2 rounded-xl inline-block">
+            ${userText}
+        </span>
+    </div>`;
+
+        input.value = "";
+
+        // loading
+        let loadingId = "load_" + Date.now();
+        chat.innerHTML += `
+    <div id="${loadingId}">
+        <span class="bg-white border px-3 py-2 rounded-xl inline-block text-gray-500">
+            🧠 Dược sĩ đang phân tích...
+        </span>
+    </div>`;
+
+        chat.scrollTop = chat.scrollHeight;
+
+        try {
+            let res = await fetch('/ChatBot/SendMessage', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ message: userText })
+            });
+
+            let result = await res.json();
+            document.getElementById(loadingId)?.remove();
+
+            if (!result.success) {
+                chat.innerHTML += `<div class="text-red-500">${result.raw}</div>`;
+                return;
+            }
+
+            // lời khuyên
+            chat.innerHTML += `
+        <div>
+            <div class="bg-green-50 border border-green-200 px-3 py-2 rounded-xl inline-block">
+                ${result.loiKhuyen}
+            </div>
+        </div>`;
+
+            // sản phẩm
+            if (result.data?.length > 0) {
+                let html = result.data.map(sp => `
+            <div class="bg-white border border-green-100 rounded-xl p-2 shadow-sm hover:shadow-md">
+                <img src="/Image/SanPham/${sp.anh || 'no-image.png'}"
+                     class="w-full h-24 object-contain mb-2"/>
+
+                <div class="text-xs font-semibold line-clamp-2">${sp.ten}</div>
+
+                <div class="text-red-500 text-sm font-bold">
+                    ${(sp.gia || 0).toLocaleString()}đ
+                </div>
+
+                <a href="/SanPhams/XemChiTiet?id=${sp.id}"
+                   class="block text-center bg-[#2A7F62] text-white text-xs py-1 rounded mt-1">
+                   Xem
+                </a>
+            </div>`).join("");
+
+                chat.innerHTML += `
+            <div>
+                <div class="text-xs text-gray-600 mb-1">🛒 Gợi ý cho bạn:</div>
+                <div class="grid grid-cols-2 gap-2">${html}</div>
+            </div>`;
+            }
+
+            chat.scrollTop = chat.scrollHeight;
+
+        } catch (e) {
+            document.getElementById(loadingId)?.remove();
+            chat.innerHTML += `<div class="text-red-500">Lỗi server</div>`;
+        }
+    }
+
+    // enter
+    document.getElementById("userInput").addEventListener("keypress", e => {
+        if (e.key === "Enter") sendMessage();
+    });
+</script>
+

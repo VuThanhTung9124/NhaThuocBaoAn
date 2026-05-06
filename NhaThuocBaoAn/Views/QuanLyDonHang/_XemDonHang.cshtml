@@ -1,0 +1,127 @@
+﻿@model NhaThuocBaoAn.Models.DonHang
+@{
+    int stt = 1;
+    Session["HoTen"] = Model.DiaChi.tenNguoiNhan;
+    Session["DiaChi"] = Model.DiaChi.diaChiCuThe;
+    Session["SDT"] = Model.DiaChi.soDienThoai;
+}
+
+<!-- OVERLAY NỀN MỜ -->
+<div id="modal-overlay"
+     class="fixed inset-0 bg-black/50 z-40 flex items-center justify-center"
+     onclick="dongModal(event)">
+
+    <!-- HỘP MODAL -->
+    <div class="bg-white rounded-2xl shadow-2xl z-50 w-full max-w-3xl mx-4 max-h-[90vh] overflow-y-auto"
+         onclick="event.stopPropagation()">
+
+        <!-- HEADER MODAL -->
+        <div class="flex items-center justify-between px-6 py-4 border-b bg-primary rounded-t-2xl">
+            <h2 class="text-white font-bold text-lg">Chi tiết đơn hàng</h2>
+            <a href="@Url.Action("Index","QuanLyDonHang")"
+               class="text-white hover:opacity-70 transition">
+                <span class="material-symbols-outlined">close</span>
+            </a>
+        </div>
+
+        <!-- BODY -->
+        <div class="px-6 py-5 space-y-6">
+
+            <!-- THÔNG TIN GIAO HÀNG -->
+            <div>
+                <h3 class="text-xs font-bold uppercase text-slate-400 mb-3 tracking-wider">Thông tin giao hàng</h3>
+                <div class="bg-slate-50 rounded-xl p-4 space-y-2 text-sm text-slate-700">
+                    <div class="flex gap-2">
+                        <span class="material-symbols-outlined text-slate-400 text-base">person</span>
+                        <span><span class="font-semibold">Người nhận:</span> @Model.DiaChi.tenNguoiNhan</span>
+                    </div>
+                    <div class="flex gap-2">
+                        <span class="material-symbols-outlined text-slate-400 text-base">call</span>
+                        <span><span class="font-semibold">Số điện thoại:</span> @Model.DiaChi.soDienThoai</span>
+                    </div>
+                    <div class="flex gap-2">
+                        <span class="material-symbols-outlined text-slate-400 text-base">location_on</span>
+                        <span><span class="font-semibold">Địa chỉ:</span> @Model.DiaChi.diaChiCuThe - @Model.DiaChi.phuongXa - @Model.DiaChi.quanHuyen - @Model.DiaChi.tinhThanh</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- THANH TOÁN -->
+            <div>
+                <h3 class="text-xs font-bold uppercase text-slate-400 mb-3 tracking-wider">Thanh toán</h3>
+                <div class="bg-slate-50 rounded-xl p-4 space-y-2 text-sm text-slate-700">
+                    @foreach (var item_tt in Model.ThanhToans)
+                    {
+                        <div class="flex gap-2 items-center">
+                            <span class="material-symbols-outlined text-slate-400 text-base">payment</span>
+                            <span class="font-semibold">@item_tt.phuongThuc</span>
+                            <span class="text-slate-400">—</span>
+                            <span class="text-slate-500">@item_tt.ngayThanhToan</span>
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <!-- DANH SÁCH SẢN PHẨM -->
+            <div>
+                <h3 class="text-xs font-bold uppercase text-slate-400 mb-3 tracking-wider">Danh sách sản phẩm</h3>
+                <div class="rounded-xl overflow-hidden border">
+                    <table class="w-full text-left border-collapse text-sm">
+                        <thead>
+                            <tr class="bg-primary text-white">
+                                <th class="px-4 py-3 text-xs font-bold uppercase text-center w-10">STT</th>
+                                <th class="px-4 py-3 text-xs font-bold uppercase">Sản phẩm</th>
+                                <th class="px-4 py-3 text-xs font-bold uppercase">Size</th>
+                                <th class="px-4 py-3 text-xs font-bold uppercase text-center">SL</th>
+                                <th class="px-4 py-3 text-xs font-bold uppercase text-right">Tạm tính</th>
+                                <th class="px-4 py-3 text-xs font-bold uppercase text-center">Đối tượng</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y">
+                            @foreach (var item_sp in Model.DonHangChiTiets)
+                            {
+                                <tr class="hover:bg-slate-50 transition">
+                                    <td class="px-4 py-3 text-center text-slate-400">@stt</td>
+                                    <td class="px-4 py-3 font-semibold text-slate-800">@item_sp.SanPhamChiTiet.SanPham.tenSanPham</td>
+                                    <td class="px-4 py-3 text-slate-600">@item_sp.SanPhamChiTiet.Size.tenSize</td>
+                                    <td class="px-4 py-3 text-center text-slate-600">@item_sp.soLuong</td>
+                                    <td class="px-4 py-3 text-right font-semibold text-slate-800">@String.Format("{0:N0}đ", item_sp.gia)</td>
+                                    <td class="px-4 py-3 text-center">
+                                        @if (item_sp.HoSoSucKhoe == null)
+                                        {
+                                            <span class="text-xs text-slate-400">Chưa có</span>
+                                        }
+                                        else
+                                        {
+                                            <a href="@Url.Action("DoiTuongSuDung", new { id = item_sp.HoSoSucKhoe.id })"
+                                               class="text-xs text-blue-600 hover:underline">Xem</a>
+                                        }
+                                    </td>
+                                </tr>
+                                stt++;
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- FOOTER -->
+        <div class="px-6 py-4 border-t flex justify-end">
+            <a href="@Url.Action("Index","QuanLyDonHang")"
+               class="bg-primary text-white px-6 py-2.5 rounded-xl text-sm font-semibold hover:opacity-90 transition">
+                Đóng
+            </a>
+        </div>
+
+    </div>
+</div>
+
+<script>
+    function dongModal(e) {
+        if (e.target === document.getElementById('modal-overlay')) {
+            window.location.href = '@Url.Action("Index","QuanLyDonHang")';
+        }
+    }
+</script>

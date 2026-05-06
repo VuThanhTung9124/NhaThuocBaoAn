@@ -1,0 +1,38 @@
+﻿@model NhaThuocBaoAn.Models.DiaChi
+
+
+
+<div class="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
+    <div class="bg-white p-6 rounded-xl w-[500px] shadow-lg">
+
+        <h2 class="text-xl font-bold mb-4">Sửa địa chỉ</h2>
+
+        <form action="/DonHangs/DoiDiaChi" method="post" class="space-y-3">
+
+            <input type="hidden" name="id_dia_chi" value="@Model.id" />
+
+            <input type="text" name="ten_nguoi_nhan" value="@Model.tenNguoiNhan" class="w-full border p-2 rounded" />
+            <input type="text" name="so_dien_thoai" value="@Model.soDienThoai" class="w-full border p-2 rounded" />
+            <input type="text" name="tinh_thanh" value="@Model.tinhThanh" class="w-full border p-2 rounded" />
+            <input type="text" name="quan_huyen" value="@Model.quanHuyen" class="w-full border p-2 rounded" />
+            <input type="text" name="phuong_xa" value="@Model.phuongXa" class="w-full border p-2 rounded" />
+            <input type="text" name="dia_chi_cu_the" value="@Model.diaChiCuThe" class="w-full border p-2 rounded" />
+            <select name="doi_tuong_su_dung">
+
+            </select>
+
+            <div class="flex justify-end gap-3 mt-4">
+                <button type="submit" name="option" value="luu"
+                        class="px-4 py-2 bg-blue-600 text-white rounded">
+                    Lưu
+                </button>
+
+                <button type="submit" name="option" value="huy"
+                        class="px-4 py-2 bg-gray-400 text-white rounded">
+                    Hủy
+                </button>
+            </div>
+        </form>
+
+    </div>
+</div>

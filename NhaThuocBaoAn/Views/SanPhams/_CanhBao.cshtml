@@ -1,0 +1,116 @@
+﻿<div id="popupCanhBao" class="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
+    <div class="bg-white p-6 rounded-2xl w-[500px] max-h-[90vh] overflow-y-auto shadow-2xl border border-red-100">
+
+        <!-- Header -->
+        <div class="text-center mb-4">
+            <h2 class="text-red-600 font-bold text-2xl">
+                ⚠️ Cảnh báo an toàn
+            </h2>
+            <p class="text-gray-500 text-sm mt-1">
+                Vui lòng đọc kỹ trước khi tiếp tục
+            </p>
+        </div>
+
+        <!-- Nội dung cảnh báo -->
+        <div class="bg-red-50 border border-red-200 p-4 rounded-xl mb-4 text-sm text-gray-700 space-y-2">
+            <p class="font-medium text-red-700">
+                Sản phẩm thuộc nhóm thuốc có ảnh hưởng đến sức khỏe
+            </p>
+
+            <ul class="list-disc pl-5 space-y-1">
+                <li>Có thể gây tác dụng phụ hoặc dị ứng</li>
+                <li>Nguy hiểm nếu sử dụng sai liều</li>
+                <li>Cần đọc kỹ <span class="text-red-600 font-medium">hướng dẫn sử dụng</span></li>
+                <li>Nên tham khảo <span class="text-red-600 font-medium">dược sĩ/bác sĩ</span></li>
+            </ul>
+        </div>
+
+        <!-- Thông tin dược sĩ -->
+        <div class="bg-white border border-red-200 p-4 rounded-xl mb-4 text-sm">
+            <p class="font-semibold text-red-600 mb-2">👨‍⚕️ Dược sĩ tư vấn</p>
+
+            <p class="font-medium text-gray-800 mb-2">Vũ Thanh Tùng</p>
+
+            <div class="space-y-2 text-gray-700 text-sm">
+
+               
+
+                    <!-- Facebook -->
+                    <div class="flex items-center gap-3">
+                        <img src="https://cdn-icons-png.flaticon.com/512/733/733547.png"
+                             class="w-6 h-6" />
+                        <a href="https://facebook.com" target="_blank" class="text-blue-600 font-medium">
+                            Nhà thuốc Bảo An
+                        </a>
+                    </div>
+
+                    <!-- Zalo -->
+                    <div class="flex items-center gap-3">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/9/91/Icon_of_Zalo.svg"
+                             class="w-6 h-6" />
+                        <span class="font-medium">Zalo: 0344888302</span>
+                    </div>
+
+                    <!-- Phone -->
+                    <div class="flex items-center gap-3">
+                        <span class="material-symbols-outlined text-green-600">call</span>
+                        <span class="font-medium">Hotline: 0344888302</span>
+                    </div>
+
+
+            </div>
+        </div>
+
+        <!-- Xác nhận -->
+        <div class="bg-gray-50 border p-3 rounded-xl mb-4 text-sm space-y-2">
+            <label class="flex items-start gap-2">
+                <input type="checkbox" class="chk accent-red-500 mt-1">
+                <span>Tôi đã đọc và hiểu thông tin sản phẩm</span>
+            </label>
+
+            <label class="flex items-start gap-2">
+                <input type="checkbox" class="chk accent-red-500 mt-1">
+                <span>Tôi đã liên hệ hoặc sẽ liên hệ dược sĩ</span>
+            </label>
+
+            <label class="flex items-start gap-2">
+                <input type="checkbox" class="chk accent-red-500 mt-1">
+                <span>Tôi đồng ý tự chịu trách nhiệm</span>
+            </label>
+        </div>
+
+        <!-- Nút -->
+        <div class="flex justify-between items-center mt-4">
+            <a href="/SanPhams/TrangChu"
+               class="px-4 py-2 rounded-lg bg-gray-200 hover:bg-gray-300 transition text-gray-700">
+                Hủy
+            </a>
+
+            <button id="btnXacNhan"
+                    onclick="xacNhan()"
+                    disabled
+                    class="px-5 py-2 rounded-lg bg-red-500 text-white font-medium opacity-50 cursor-not-allowed hover:bg-red-600 transition">
+                Xác nhận & Tiếp tục
+            </button>
+        </div>
+
+    </div>
+</div>
+<script>
+    const checkboxes = document.querySelectorAll(".chk");
+    const btn = document.getElementById("btnXacNhan");
+
+    checkboxes.forEach(cb => {
+        cb.addEventListener("change", () => {
+            let allChecked = [...checkboxes].every(c => c.checked);
+
+            btn.disabled = !allChecked;
+            btn.classList.toggle("opacity-50", !allChecked);
+            btn.classList.toggle("cursor-not-allowed", !allChecked);
+        });
+    });
+
+    function xacNhan() {
+        document.getElementById("popupCanhBao").style.display = "none";
+    }
+</script>

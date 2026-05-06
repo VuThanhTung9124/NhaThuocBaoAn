@@ -1,0 +1,112 @@
+﻿@model List<NhaThuocBaoAn.Models.ThuongHieu>
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    int stt = 1;
+}
+
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+<script>
+tailwind.config = {
+    theme: {
+        extend: {
+            colors: {
+                primary: "#00288e"
+            }
+        }
+    }
+}
+</script>
+
+<div class="p-8 bg-surface">
+
+    <!-- HEADER -->
+    <div class="mb-8 flex items-center justify-between">
+        <h1 class="text-2xl font-extrabold text-slate-800">
+            Quản lý thương hiệu
+        </h1>
+
+        <a href="@Url.Action("Create","QuanLyThuongHieu")"
+           class="bg-primary text-white px-6 py-2.5 rounded-xl flex items-center gap-2 font-semibold text-sm shadow-md hover:opacity-90 transition-all">
+            <span class="material-symbols-outlined">add</span>
+            Thêm thương hiệu
+        </a>
+    </div>
+
+    <!-- TABLE -->
+    <div class="bg-white rounded-2xl shadow-sm overflow-hidden border">
+
+        <table class="w-full text-left border-collapse">
+
+            <!-- HEAD -->
+            <thead>
+                <tr class="bg-primary text-white">
+                    <th class="px-6 py-4 text-xs font-bold uppercase text-center w-12">STT</th>
+                    <th class="px-6 py-4 text-xs font-bold uppercase">Logo</th>
+                    <th class="px-6 py-4 text-xs font-bold uppercase">Tên thương hiệu</th>
+                    <th class="px-6 py-4 text-xs font-bold uppercase text-right">Thao tác</th>
+                </tr>
+            </thead>
+
+            <!-- BODY -->
+            <tbody class="divide-y">
+
+                @foreach (var item in Model)
+                {
+                    <tr class="hover:bg-slate-50 transition">
+
+                        <!-- STT -->
+                        <td class="px-6 py-4 text-center text-slate-400">
+                            @stt
+                        </td>
+
+                        <!-- LOGO -->
+                        <td class="px-6 py-4">
+                            <div class="w-16 h-16 bg-slate-100 rounded-lg flex items-center justify-center overflow-hidden">
+                                @if (!string.IsNullOrEmpty(item.loGo))
+                                {
+                                    <img src="@Url.Content("~/Image/ThuongHieu/" + item.loGo)"
+                                         class="w-full h-full object-contain" />
+                                }
+                                else
+                                {
+                                    <span class="text-xs text-slate-400">No Img</span>
+                                }
+                            </div>
+                        </td>
+
+                        <!-- TÊN -->
+                        <td class="px-6 py-4 font-bold text-slate-800">
+                            @item.tenThuongHieu
+                        </td>
+
+                        <!-- ACTION -->
+                        <td class="px-6 py-4 text-right">
+                            <div class="flex justify-end gap-2">
+
+                                <!-- SỬA -->
+                                <a href="@Url.Action("Edit","QuanLyThuongHieu", new { id = item.id })"
+                                   class="w-8 h-8 rounded-full flex items-center justify-center text-slate-400 hover:bg-blue-100 hover:text-blue-600 transition">
+                                    <span class="material-symbols-outlined text-lg">edit</span>
+                                </a>
+
+                                <!-- XÓA -->
+                                <a href="@Url.Action("Delete","QuanLyThuongHieu", new { id = item.id })"
+                                   class="w-8 h-8 rounded-full flex items-center justify-center text-slate-400 hover:bg-red-100 hover:text-red-600 transition">
+                                    <span class="material-symbols-outlined text-lg">delete</span>
+                                </a>
+
+                            </div>
+                        </td>
+
+                    </tr>
+
+                    stt++;
+                }
+
+            </tbody>
+        </table>
+    </div>
+
+</div>

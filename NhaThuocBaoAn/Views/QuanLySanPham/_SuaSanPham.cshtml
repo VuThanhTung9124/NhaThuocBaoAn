@@ -1,0 +1,213 @@
+﻿@model NhaThuocBaoAn.Models.SanPham
+@{
+    var dsHinhAnh = Model.HinhAnhs.ToList();
+    var loaiSanPham = ViewBag.LoaiSanPham as SelectList;
+    var donViTinh = ViewBag.DonViTinh as SelectList;
+    var thuongHieu = ViewBag.ThuongHieu as SelectList;
+}
+
+<div class="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur">
+
+    @using (Html.BeginForm("XacNhanSuaSanPham", "QuanLySanPham", FormMethod.Post,
+        new { enctype = "multipart/form-data", @class = "w-full max-w-4xl" }))
+    {
+        <input type="hidden" name="id" value="@Model.id" />
+
+        <div class="bg-white w-full max-h-[90vh] rounded-[2.5rem] shadow-2xl flex flex-col overflow-hidden">
+
+            <!-- HEADER -->
+            <div class="px-10 py-8 border-b border-slate-100 flex justify-between items-center bg-slate-50/50">
+                <div>
+                    <h3 class="text-2xl font-extrabold text-blue-900">Sửa sản phẩm</h3>
+                    <p class="text-sm text-slate-500 mt-1">Cập nhật thông tin sản phẩm</p>
+                </div>
+                <button type="button" onclick="closeModal()"
+                        class="w-12 h-12 flex items-center justify-center rounded-full hover:bg-white hover:shadow-md">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+
+            <!-- BODY SCROLL -->
+            <div class="flex-1 overflow-y-auto px-10 py-8 space-y-8">
+
+                <!-- TRẠNG THÁI -->
+                <div class="space-y-2">
+                    <label class="text-xs font-bold text-slate-500 uppercase">Trạng thái</label>
+                    <div class="flex gap-6">
+                        @if (Model.trangThai == true)
+                        {
+                            <label class="flex items-center gap-2">
+                                <input type="radio" name="trang_thai" value="true" checked="checked" />
+                                Hoạt động
+                            </label>
+                            <label class="flex items-center gap-2">
+                                <input type="radio" name="trang_thai" value="false" />
+                                Ngừng bán
+                            </label>
+                        }
+                        else
+                        {
+                            <label class="flex items-center gap-2">
+                                <input type="radio" name="trang_thai" value="true" />
+                                Hoạt động
+                            </label>
+                            <label class="flex items-center gap-2">
+                                <input type="radio" name="trang_thai" value="false" checked="checked" />
+                                Ngừng bán
+                            </label>
+                        }
+                    </div>
+                </div>
+
+                <!-- GRID -->
+                <div class="grid grid-cols-12 gap-6">
+
+                    <!-- LEFT -->
+                    <div class="col-span-12 lg:col-span-8 space-y-6">
+
+                        <!-- TÊN -->
+                        <div>
+                            <label class="text-xs font-bold text-slate-500 uppercase">Tên sản phẩm</label>
+                            <input type="text" name="ten_san_pham" value="@Model.tenSanPham"
+                                   class="w-full mt-1 px-5 py-3.5 bg-slate-50 border-2 border-slate-100 rounded-2xl" />
+                        </div>
+
+                        <!-- GIÁ + ĐƠN VỊ -->
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="text-xs font-bold text-slate-500 uppercase">Giá</label>
+                                <input type="text" name="gia_co_ban" value="@Model.giaCoBan"
+                                       class="w-full mt-1 px-5 py-3.5 bg-slate-50 border-2 border-slate-100 rounded-2xl" />
+                            </div>
+
+                            <div>
+                                <label class="text-xs font-bold text-slate-500 uppercase">Đơn vị</label>
+                                <select name="don_vi_tinh"
+                                        class="w-full mt-1 px-5 py-3.5 bg-slate-50 border-2 border-slate-100 rounded-2xl">
+                                    @foreach (var item in donViTinh)
+                                    {
+                                        <option value="@item.Value" @(item.Selected ? "selected" : "")>@item.Text</option>
+                                    }
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- LOẠI + THƯƠNG HIỆU -->
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="text-xs font-bold text-slate-500 uppercase">Loại sản phẩm</label>
+                                <select name="loai_san_pham"
+                                        class="w-full mt-1 px-5 py-3.5 bg-slate-50 border-2 border-slate-100 rounded-2xl">
+                                    @foreach (var item in loaiSanPham)
+                                    {
+                                        <option value="@item.Value" @(item.Selected ? "selected" : "")>@item.Text</option>
+                                    }
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="text-xs font-bold text-slate-500 uppercase">Thương hiệu</label>
+                                <select name="thuong_hieu"
+                                        class="w-full mt-1 px-5 py-3.5 bg-slate-50 border-2 border-slate-100 rounded-2xl">
+                                    @foreach (var item in thuongHieu)
+                                    {
+                                        <option value="@item.Value" @(item.Selected ? "selected" : "")>@item.Text</option>
+                                    }
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-span-12 lg:col-span-4 space-y-4">
+
+                        <label class="text-xs font-bold text-slate-500 uppercase">Hình ảnh sản phẩm</label>
+
+                        <div class="grid grid-cols-1 gap-3">
+
+                            <!-- Ảnh 1 -->
+                            <div class="aspect-square bg-slate-50 border-2 border-dashed border-slate-200 rounded-3xl
+                    flex items-center justify-center cursor-pointer relative overflow-hidden"
+                                 onclick="document.getElementById('file_0').click()">
+
+                                <img id="preview_0"
+                                     src="~/Image/SanPham/@(dsHinhAnh.Count > 0 ? dsHinhAnh[0].duongDan : "no-image.jpg")"
+                                     class="absolute inset-0 w-full h-full object-cover" />
+
+                                <input type="file" name="files_0" id="file_0" class="hidden"
+                                       onchange="loadFile(event, 'preview_0')" />
+                            </div>
+
+                            <!-- Ảnh 2 + 3 -->
+                            <div class="grid grid-cols-2 gap-3">
+
+                                <!-- Ảnh 2 -->
+                                <div class="aspect-square bg-slate-50 border-2 border-dashed border-slate-200 rounded-2xl
+                        flex items-center justify-center cursor-pointer relative overflow-hidden"
+                                     onclick="document.getElementById('file_1').click()">
+
+                                    <img id="preview_1"
+                                         src="~/Image/SanPham/@(dsHinhAnh.Count > 1 ? dsHinhAnh[1].duongDan : "no-image.jpg")"
+                                         class="absolute inset-0 w-full h-full object-cover" />
+
+                                    <input type="file" name="files_1" id="file_1" class="hidden"
+                                           onchange="loadFile(event, 'preview_1')" />
+                                </div>
+
+                                <!-- Ảnh 3 -->
+                                <div class="aspect-square bg-slate-50 border-2 border-dashed border-slate-200 rounded-2xl
+                        flex items-center justify-center cursor-pointer relative overflow-hidden"
+                                     onclick="document.getElementById('file_2').click()">
+
+                                    <img id="preview_2"
+                                         src="~/Image/SanPham/@(dsHinhAnh.Count > 2 ? dsHinhAnh[2].duongDan : "no-image.jpg")"
+                                         class="absolute inset-0 w-full h-full object-cover" />
+
+                                    <input type="file" name="files_2" id="file_2" class="hidden"
+                                           onchange="loadFile(event, 'preview_2')" />
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MÔ TẢ -->
+                <div>
+                    <label class="text-xs font-bold text-slate-500 uppercase">Mô tả</label>
+                    <textarea name="mo_ta"
+                              class="w-full mt-1 px-5 py-4 bg-slate-50 border-2 border-slate-100 rounded-2xl">@Model.moTa</textarea>
+                </div>
+
+                <!-- ĐỐI TƯỢNG + THÀNH PHẦN -->
+                <div class="grid grid-cols-2 gap-4">
+                    <input type="text" name="doi_tuong_su_dung" value="@Model.doiTuongSuDung"
+                           class="px-5 py-3.5 bg-slate-50 border-2 border-slate-100 rounded-2xl" />
+
+                    <input type="text" name="thanh_phan" value="@Model.thanhPhan"
+                           class="px-5 py-3.5 bg-slate-50 border-2 border-slate-100 rounded-2xl" />
+                </div>
+
+            </div>
+
+            <!-- FOOTER -->
+            <div class="px-10 py-6 border-t flex justify-end gap-4 bg-slate-50">
+                <button type="submit" name="option" value="huy"
+                        class="px-6 py-3 rounded-xl bg-gray-200">
+                    Hủy
+                </button>
+
+                <button type="submit" name="option" value="luu"
+                        class="px-8 py-3 bg-primary text-white rounded-xl">
+                    Lưu
+                </button>
+            </div>
+        </div>
+    }
+</div>
+
+<script>
+    function loadFile(event, previewId) {
+        var image = document.getElementById(previewId);
+        image.src = URL.createObjectURL(event.target.files[0]);
+    }
+</script>

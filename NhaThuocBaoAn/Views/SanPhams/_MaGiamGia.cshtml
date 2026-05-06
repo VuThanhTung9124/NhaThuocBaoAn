@@ -1,0 +1,46 @@
+﻿@model List<NhaThuocBaoAn.Models.MaGiamGia>
+
+<!-- Overlay mờ -->
+<div class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center">
+
+    <!-- Modal -->
+    <div class="bg-white w-[700px] max-w-full rounded-2xl shadow-2xl p-6 relative">
+
+        <!-- Title -->
+        <h2 class="text-xl font-bold mb-4 text-center">Mã giảm giá</h2>
+
+        <!-- Table -->
+        <div class="max-h-[400px] overflow-y-auto">
+            <table class="w-full border border-gray-200 text-sm">
+                <thead class="bg-gray-100">
+                    <tr>
+                        <th class="p-2 border">Mã code</th>
+                        <th class="p-2 border">Giảm tối đa</th>
+                        <th class="p-2 border">Phần trăm</th>
+                        <th class="p-2 border">Đơn tối thiểu</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr class="text-center">
+                            <td class="p-2 border">@item.maCode</td>
+                            <td class="p-2 border">@item.giamToiDa</td>
+                            <td class="p-2 border">@item.phanTramGiam %</td>
+                            <td class="p-2 border">@item.giamToiDa</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Button đóng -->
+        <form action="/SanPhams/DanhChoKhachHang" method="get" class="mt-4 text-center">
+            <button type="submit" name="option" value="huy"
+                    class="bg-red-500 text-white px-6 py-2 rounded-xl hover:bg-red-600 transition">
+                Đóng
+            </button>
+        </form>
+
+    </div>
+</div>

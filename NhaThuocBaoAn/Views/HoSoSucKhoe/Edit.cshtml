@@ -1,0 +1,39 @@
+﻿@model NhaThuocBaoAn.Models.HoSoSucKhoe
+
+@{
+    Layout = null;
+}
+
+<form action="/HoSoSucKhoe/Edit" method="post">
+    <input type="hidden" name="id" value="@Model.id"/>
+    <label for="hoTen">Ho va ten</label>
+    <input type="text" name="hoTen" value="@Model.hoTen"/>
+    <label for="ngaySinh">Ngay sinh</label>
+    <input type="date" name="ngaySinh"value="@Model.ngaySinh" />
+    <label for="gioiTinh">Gioi tinh</label>
+    <input type="radio" name="gioiTinh" value="Nam" checked /> Nam
+    <input type="radio" name="gioiTinh" value="Nu" /> Nu
+    <label for="chieuCao">Chieu cao</label>
+    <input type="text" name="chieuCao" value="@Model.chieuCao"/>
+    <label for="canNang">Can nang</label>
+    <input type="text" name="canNang" value="@Model.canNang" />
+    <label for="nhomMau">Nhom mau</label>
+    <input type="radio" name="nhomMau" value="macDinh" checked /> Mac dinh
+    <input type="radio" name="nhomMau" value="A" /> A
+    <input type="radio" name="nhomMau" value="B" /> B
+    <input type="radio" name="nhomMau" value="AB" /> AB
+    <input type="radio" name="nhomMau" value="O" /> O
+    <label for="diUng">Di ung</label>
+    <input type="text" name="diUng" value="@Model.diUng"/>
+    <label for="benhNen">Benh nen</label>
+    <input type="text" name="benhNen" value="@Model.benhNen"/>
+    <label for="moiQuanHe">Moi quan he</label>
+    <input type="text" name="moiQuanHe" value="@Model.moiQuanHe" />
+    <label for="thuocDangDung">Thuoc dang dung</label>
+    <input type="text" name="thuocDangDung" value="@Model.thuocDangDung"/>
+    <label for="ghiChu">Ghi chu</label>
+    <input type="text" name="ghiChu" value="@Model.ghiChu"/>
+    <button type="submit" name="option" value="huy">Huy</button>
+    <button type="submit" name="option" value="them">Luu</button>
+</form>
+

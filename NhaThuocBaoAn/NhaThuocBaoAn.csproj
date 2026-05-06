@@ -1,0 +1,693 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="..\packages\EntityFramework.6.5.1\build\EntityFramework.props" Condition="Exists('..\packages\EntityFramework.6.5.1\build\EntityFramework.props')" />
+  <Import Project="..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props" Condition="Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" />
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>
+    </ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{5B56B094-CCF4-4A2B-AE90-6A147BEA4565}</ProjectGuid>
+    <ProjectTypeGuids>{349c5851-65df-11da-9384-00065b846f21};{fae04ec0-301f-11d3-bf4b-00c04f79efbc}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>NhaThuocBaoAn</RootNamespace>
+    <AssemblyName>NhaThuocBaoAn</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <MvcBuildViews>false</MvcBuildViews>
+    <UseIISExpress>true</UseIISExpress>
+    <Use64BitIISExpress />
+    <IISExpressSSLPort>44319</IISExpressSSLPort>
+    <IISExpressAnonymousAuthentication />
+    <IISExpressWindowsAuthentication />
+    <IISExpressUseClassicPipelineMode />
+    <UseGlobalApplicationHostFile />
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.5.1\lib\net45\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.5.1\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Security" />
+    <Reference Include="System.Web.DynamicData" />
+    <Reference Include="System.Web.Entity" />
+    <Reference Include="System.Web.ApplicationServices" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Web.Abstractions" />
+    <Reference Include="System.Web.Routing" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.EnterpriseServices" />
+    <Reference Include="Microsoft.Web.Infrastructure, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.Web.Infrastructure.2.0.0\lib\net40\Microsoft.Web.Infrastructure.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net.Http">
+    </Reference>
+    <Reference Include="System.Net.Http.WebRequest">
+    </Reference>
+    <Reference Include="System.Web.Helpers, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.9\lib\net45\System.Web.Helpers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Mvc, Version=5.2.9.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.Mvc.5.2.9\lib\net45\System.Web.Mvc.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Optimization">
+      <HintPath>..\packages\Microsoft.AspNet.Web.Optimization.1.1.3\lib\net40\System.Web.Optimization.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.Razor.3.2.9\lib\net45\System.Web.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.9\lib\net45\System.Web.WebPages.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Deployment, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.9\lib\net45\System.Web.WebPages.Deployment.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.9\lib\net45\System.Web.WebPages.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>..\packages\Newtonsoft.Json.13.0.3\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="WebGrease">
+      <Private>True</Private>
+      <HintPath>..\packages\WebGrease.1.6.0\lib\WebGrease.dll</HintPath>
+    </Reference>
+    <Reference Include="Antlr3.Runtime">
+      <Private>True</Private>
+      <HintPath>..\packages\Antlr.3.5.0.2\lib\Antlr3.Runtime.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.CodeDom.Providers.DotNetCompilerPlatform">
+      <HintPath>..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\lib\net45\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="App_Start\BundleConfig.cs" />
+    <Compile Include="App_Start\FilterConfig.cs" />
+    <Compile Include="App_Start\RouteConfig.cs" />
+    <Compile Include="Controllers\ChatBotController.cs" />
+    <Compile Include="Controllers\ChatBot_AdminController.cs" />
+    <Compile Include="Controllers\DonHangsController.cs" />
+    <Compile Include="Controllers\GioHangsController.cs" />
+    <Compile Include="Controllers\HoSoSucKhoeController.cs" />
+    <Compile Include="Controllers\NguoiDungsController.cs" />
+    <Compile Include="Controllers\QuanLyDonHangController.cs" />
+    <Compile Include="Controllers\QuanLyLoaiSanPhamController.cs" />
+    <Compile Include="Controllers\QuanLyMaGiamGiaController.cs" />
+    <Compile Include="Controllers\QuanLySanPhamController.cs" />
+    <Compile Include="Controllers\QuanLyTaiKhoanController.cs" />
+    <Compile Include="Controllers\QuanLyThuongHieuController.cs" />
+    <Compile Include="Controllers\SanPhamsController.cs" />
+    <Compile Include="Global.asax.cs">
+      <DependentUpon>Global.asax</DependentUpon>
+    </Compile>
+    <Compile Include="Models\DanhMuc.cs" />
+    <Compile Include="Models\DiaChi.cs" />
+    <Compile Include="Models\DonHang.cs" />
+    <Compile Include="Models\DonHangChiTiet.cs" />
+    <Compile Include="Models\DonViTinh.cs" />
+    <Compile Include="Models\GioHang.cs" />
+    <Compile Include="Models\GioHangChiTiet.cs" />
+    <Compile Include="Models\HinhAnh.cs" />
+    <Compile Include="Models\HoSoSucKhoe.cs" />
+    <Compile Include="Models\LoaiSanPham.cs" />
+    <Compile Include="Models\MaGiamGia.cs" />
+    <Compile Include="Models\NguoiDung.cs" />
+    <Compile Include="Models\NhaThuocBaoAnDb.cs" />
+    <Compile Include="Models\SanPham.cs" />
+    <Compile Include="Models\SanPhamChiTiet.cs" />
+    <Compile Include="Models\Size.cs" />
+    <Compile Include="Models\sysdiagram.cs" />
+    <Compile Include="Models\ThanhToan.cs" />
+    <Compile Include="Models\ThuongHieu.cs" />
+    <Compile Include="Models\TrangThaiDonHang.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Services\AiWeatherService.cs" />
+    <Compile Include="Services\WeatherService.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Content\bootstrap-grid.css" />
+    <Content Include="Content\bootstrap-grid.min.css" />
+    <Content Include="Content\bootstrap-grid.rtl.css" />
+    <Content Include="Content\bootstrap-grid.rtl.min.css" />
+    <Content Include="Content\bootstrap-reboot.css" />
+    <Content Include="Content\bootstrap-reboot.min.css" />
+    <Content Include="Content\bootstrap-reboot.rtl.css" />
+    <Content Include="Content\bootstrap-reboot.rtl.min.css" />
+    <Content Include="Content\bootstrap-utilities.css" />
+    <Content Include="Content\bootstrap-utilities.min.css" />
+    <Content Include="Content\bootstrap-utilities.rtl.css" />
+    <Content Include="Content\bootstrap-utilities.rtl.min.css" />
+    <Content Include="Content\bootstrap.css" />
+    <Content Include="Content\bootstrap.min.css" />
+    <Content Include="Content\bootstrap.rtl.css" />
+    <Content Include="Content\bootstrap.rtl.min.css" />
+    <Content Include="favicon.ico" />
+    <Content Include="Global.asax" />
+    <Content Include="Content\Site.css" />
+    <Content Include="Image\Banner\banner1.jpg" />
+    <Content Include="Image\Banner\banner2.jpg" />
+    <Content Include="Image\Logo\logo.png" />
+    <Content Include="Image\SanPham\abbott-grow-1.jpg" />
+    <Content Include="Image\SanPham\abbott-grow-2.jpg" />
+    <Content Include="Image\SanPham\abbott-grow-3.jpg" />
+    <Content Include="Image\SanPham\accu-chek-active-1.jpg" />
+    <Content Include="Image\SanPham\accu-chek-active-2.jpg" />
+    <Content Include="Image\SanPham\accu-chek-active-3.jpg" />
+    <Content Include="Image\SanPham\an-cung-ngưu-hoang-hoan-1.jpg" />
+    <Content Include="Image\SanPham\an-cung-ngưu-hoang-hoan-2.jpg" />
+    <Content Include="Image\SanPham\an-cung-ngưu-hoang-hoan-3.jpg" />
+    <Content Include="Image\SanPham\anessa-perfect-uv-sunscreen-1.jpg" />
+    <Content Include="Image\SanPham\anessa-perfect-uv-sunscreen-2.jpg" />
+    <Content Include="Image\SanPham\anessa-perfect-uv-sunscreen-3.jpg" />
+    <Content Include="Image\SanPham\antibio-pro-1.jpg" />
+    <Content Include="Image\SanPham\antibio-pro-2.jpg" />
+    <Content Include="Image\SanPham\antibio-pro-3.jpg" />
+    <Content Include="Image\SanPham\avene-very-high-protection-1.jpg" />
+    <Content Include="Image\SanPham\avene-very-high-protection-2.jpg" />
+    <Content Include="Image\SanPham\avene-very-high-protection-3.jpg" />
+    <Content Include="Image\SanPham\betadine-feminine-wash-1.jpg" />
+    <Content Include="Image\SanPham\betadine-feminine-wash-2.jpg" />
+    <Content Include="Image\SanPham\betadine-feminine-wash-3.jpg" />
+    <Content Include="Image\SanPham\beurer-bm27-1.jpg" />
+    <Content Include="Image\SanPham\beurer-bm27-2.jpg" />
+    <Content Include="Image\SanPham\beurer-bm27-3.jpg" />
+    <Content Include="Image\SanPham\beurer-ft09-1.jpg" />
+    <Content Include="Image\SanPham\beurer-ft09-2.jpg" />
+    <Content Include="Image\SanPham\beurer-ft09-3.jpg" />
+    <Content Include="Image\SanPham\beurer-gl44-1.jpg" />
+    <Content Include="Image\SanPham\beurer-gl44-2.jpg" />
+    <Content Include="Image\SanPham\beurer-gl44-3.jpg" />
+    <Content Include="Image\SanPham\bioacimin-1.jpg" />
+    <Content Include="Image\SanPham\bioacimin-2.jpg" />
+    <Content Include="Image\SanPham\bioacimin-3.jpg" />
+    <Content Include="Image\SanPham\biogaia-protectis-1.jpg" />
+    <Content Include="Image\SanPham\biogaia-protectis-2.jpg" />
+    <Content Include="Image\SanPham\biogaia-protectis-3.jpg" />
+    <Content Include="Image\SanPham\biore-uv-aqua-rich-1.jpg" />
+    <Content Include="Image\SanPham\biore-uv-aqua-rich-2.jpg" />
+    <Content Include="Image\SanPham\biore-uv-aqua-rich-3.jpg" />
+    <Content Include="Image\SanPham\blackmores-bio-zinc-1.jpg" />
+    <Content Include="Image\SanPham\blackmores-bio-zinc-2.jpg" />
+    <Content Include="Image\SanPham\blackmores-bio-zinc-3.jpg" />
+    <Content Include="Image\SanPham\blackmores-dha-kids-1.jpg" />
+    <Content Include="Image\SanPham\blackmores-dha-kids-2.jpg" />
+    <Content Include="Image\SanPham\blackmores-dha-kids-3.jpg" />
+    <Content Include="Image\SanPham\blackmores-omega-3-1.jpg" />
+    <Content Include="Image\SanPham\blackmores-omega-3-2.jpg" />
+    <Content Include="Image\SanPham\blackmores-omega-3-3.jpg" />
+    <Content Include="Image\SanPham\blackmores-pregnancy-1.jpg" />
+    <Content Include="Image\SanPham\blackmores-pregnancy-2.jpg" />
+    <Content Include="Image\SanPham\blackmores-pregnancy-3.jpg" />
+    <Content Include="Image\SanPham\blackmores-vitamin-c-1000-1.jpg" />
+    <Content Include="Image\SanPham\blackmores-vitamin-c-1000-2.jpg" />
+    <Content Include="Image\SanPham\blackmores-vitamin-c-1000-3.jpg" />
+    <Content Include="Image\SanPham\boganic-1.jpg" />
+    <Content Include="Image\SanPham\boganic-2.jpg" />
+    <Content Include="Image\SanPham\boganic-3.jpg" />
+    <Content Include="Image\SanPham\braun-thermoscan-1.jpg" />
+    <Content Include="Image\SanPham\braun-thermoscan-2.jpg" />
+    <Content Include="Image\SanPham\braun-thermoscan-3.jpg" />
+    <Content Include="Image\SanPham\bsn-syntha-6-1.jpg" />
+    <Content Include="Image\SanPham\bsn-syntha-6-2.jpg" />
+    <Content Include="Image\SanPham\bsn-syntha-6-3.jpg" />
+    <Content Include="Image\SanPham\băng-cổ-tay-thể-thao-1.jpg" />
+    <Content Include="Image\SanPham\băng-cổ-tay-thể-thao-2.jpg" />
+    <Content Include="Image\SanPham\băng-cổ-tay-thể-thao-3.jpg" />
+    <Content Include="Image\SanPham\băng-gối-thể-thao-adidas-1.jpg" />
+    <Content Include="Image\SanPham\băng-gối-thể-thao-adidas-2.jpg" />
+    <Content Include="Image\SanPham\băng-gối-thể-thao-adidas-3.jpg" />
+    <Content Include="Image\SanPham\băng-gối-thể-thao-mueller-1.jpg" />
+    <Content Include="Image\SanPham\băng-gối-thể-thao-mueller-2.jpg" />
+    <Content Include="Image\SanPham\băng-gối-thể-thao-mueller-3.jpg" />
+    <Content Include="Image\SanPham\bổ-phế-nam-ha-1.jpg" />
+    <Content Include="Image\SanPham\bổ-phế-nam-ha-2.jpg" />
+    <Content Include="Image\SanPham\bổ-phế-nam-ha-3.jpg" />
+    <Content Include="Image\SanPham\centrum-multivitamin-1.jpg" />
+    <Content Include="Image\SanPham\centrum-multivitamin-2.jpg" />
+    <Content Include="Image\SanPham\centrum-multivitamin-3.jpg" />
+    <Content Include="Image\SanPham\cold-stop-spray-1.jpg" />
+    <Content Include="Image\SanPham\cold-stop-spray-2.jpg" />
+    <Content Include="Image\SanPham\cold-stop-spray-3.jpg" />
+    <Content Include="Image\SanPham\colgate-plax-1.jpg" />
+    <Content Include="Image\SanPham\colgate-plax-2.jpg" />
+    <Content Include="Image\SanPham\colgate-plax-3.jpg" />
+    <Content Include="Image\SanPham\contour-plus-1.jpg" />
+    <Content Include="Image\SanPham\contour-plus-2.jpg" />
+    <Content Include="Image\SanPham\contour-plus-3.jpg" />
+    <Content Include="Image\SanPham\da-hương-1.jpg" />
+    <Content Include="Image\SanPham\da-hương-2.jpg" />
+    <Content Include="Image\SanPham\da-hương-3.jpg" />
+    <Content Include="Image\SanPham\dai-bảo-vệ-khuỷu-tay-1.jpg" />
+    <Content Include="Image\SanPham\dai-bảo-vệ-khuỷu-tay-2.jpg" />
+    <Content Include="Image\SanPham\dai-bảo-vệ-khuỷu-tay-3.jpg" />
+    <Content Include="Image\SanPham\dai-lưng-thể-thao-nike-1.jpg" />
+    <Content Include="Image\SanPham\dai-lưng-thể-thao-nike-2.jpg" />
+    <Content Include="Image\SanPham\dai-lưng-thể-thao-nike-3.jpg" />
+    <Content Include="Image\SanPham\decolgen-forte-1.jpg" />
+    <Content Include="Image\SanPham\decolgen-forte-2.jpg" />
+    <Content Include="Image\SanPham\decolgen-forte-3.jpg" />
+    <Content Include="Image\SanPham\doppelherz-aktiv-a-z-1.jpg" />
+    <Content Include="Image\SanPham\doppelherz-aktiv-a-z-2.jpg" />
+    <Content Include="Image\SanPham\doppelherz-aktiv-a-z-3.jpg" />
+    <Content Include="Image\SanPham\doppelherz-c-+-zinc-1.jpg" />
+    <Content Include="Image\SanPham\doppelherz-c-+-zinc-2.jpg" />
+    <Content Include="Image\SanPham\doppelherz-c-+-zinc-3.jpg" />
+    <Content Include="Image\SanPham\doppelherz-c-zinc-1.jpg" />
+    <Content Include="Image\SanPham\doppelherz-c-zinc-2.jpg" />
+    <Content Include="Image\SanPham\doppelherz-c-zinc-3.jpg" />
+    <Content Include="Image\SanPham\doppelherz-mama-plus-1.jpg" />
+    <Content Include="Image\SanPham\doppelherz-mama-plus-2.jpg" />
+    <Content Include="Image\SanPham\doppelherz-mama-plus-3.jpg" />
+    <Content Include="Image\SanPham\doppelherz-omega-3-1.jpg" />
+    <Content Include="Image\SanPham\doppelherz-omega-3-2.jpg" />
+    <Content Include="Image\SanPham\doppelherz-omega-3-3.jpg" />
+    <Content Include="Image\SanPham\dymatize-iso-100-1.jpg" />
+    <Content Include="Image\SanPham\dymatize-iso-100-2.jpg" />
+    <Content Include="Image\SanPham\dymatize-iso-100-3.jpg" />
+    <Content Include="Image\SanPham\efferalgan-500mg-1.jpg" />
+    <Content Include="Image\SanPham\efferalgan-500mg-2.jpg" />
+    <Content Include="Image\SanPham\efferalgan-500mg-3.jpg" />
+    <Content Include="Image\SanPham\elevit-1.jpg" />
+    <Content Include="Image\SanPham\elevit-2.jpg" />
+    <Content Include="Image\SanPham\elevit-3.jpg" />
+    <Content Include="Image\SanPham\ensure-gold-1.jpg" />
+    <Content Include="Image\SanPham\ensure-gold-2.jpg" />
+    <Content Include="Image\SanPham\ensure-gold-3.jpg" />
+    <Content Include="Image\SanPham\enterogermina-1.jpg" />
+    <Content Include="Image\SanPham\enterogermina-2.jpg" />
+    <Content Include="Image\SanPham\enterogermina-3.jpg" />
+    <Content Include="Image\SanPham\fysoline-1.jpg" />
+    <Content Include="Image\SanPham\fysoline-2.jpg" />
+    <Content Include="Image\SanPham\fysoline-3.jpg" />
+    <Content Include="Image\SanPham\hapacol-650-1.jpg" />
+    <Content Include="Image\SanPham\hapacol-650-2.jpg" />
+    <Content Include="Image\SanPham\hapacol-650-3.jpg" />
+    <Content Include="Image\SanPham\healthy-care-propolis-1.jpg" />
+    <Content Include="Image\SanPham\healthy-care-propolis-2.jpg" />
+    <Content Include="Image\SanPham\healthy-care-propolis-3.jpg" />
+    <Content Include="Image\SanPham\hoat-huyết-dưỡng-não-traphaco-1.jpg" />
+    <Content Include="Image\SanPham\hoat-huyết-dưỡng-não-traphaco-2.jpg" />
+    <Content Include="Image\SanPham\hoat-huyết-dưỡng-não-traphaco-3.jpg" />
+    <Content Include="Image\SanPham\imboost-force-1.jpg" />
+    <Content Include="Image\SanPham\imboost-force-2.jpg" />
+    <Content Include="Image\SanPham\imboost-force-3.jpg" />
+    <Content Include="Image\SanPham\kem-danh-rang-ps-bao-ve-123-1.jpg" />
+    <Content Include="Image\SanPham\kem-danh-rang-ps-bao-ve-123-2.jpg" />
+    <Content Include="Image\SanPham\kem-danh-rang-ps-bao-ve-123-3.jpg" />
+    <Content Include="Image\SanPham\kem-danh-răng-closeup-1.jpg" />
+    <Content Include="Image\SanPham\kem-danh-răng-closeup-2.jpg" />
+    <Content Include="Image\SanPham\kem-danh-răng-closeup-3.jpg" />
+    <Content Include="Image\SanPham\kem-danh-răng-colgate-total-1.jpg" />
+    <Content Include="Image\SanPham\kem-danh-răng-colgate-total-2.jpg" />
+    <Content Include="Image\SanPham\kem-danh-răng-colgate-total-3.jpg" />
+    <Content Include="Image\SanPham\kem-danh-răng-sensodyne-repair-1.jpg" />
+    <Content Include="Image\SanPham\kem-danh-răng-sensodyne-repair-2.jpg" />
+    <Content Include="Image\SanPham\kem-danh-răng-sensodyne-repair-3.jpg" />
+    <Content Include="Image\SanPham\kem-dánh-rang-sensodyne-rapid-1.jpg" />
+    <Content Include="Image\SanPham\kem-dánh-rang-sensodyne-rapid-2.jpg" />
+    <Content Include="Image\SanPham\kem-dánh-rang-sensodyne-rapid-3.jpg" />
+    <Content Include="Image\SanPham\khẩu-trang-3m-9001-1.jpg" />
+    <Content Include="Image\SanPham\khẩu-trang-3m-9001-2.jpg" />
+    <Content Include="Image\SanPham\khẩu-trang-3m-9001-3.jpg" />
+    <Content Include="Image\SanPham\khẩu-trang-famapro-1.jpg" />
+    <Content Include="Image\SanPham\khẩu-trang-famapro-2.jpg" />
+    <Content Include="Image\SanPham\khẩu-trang-famapro-3.jpg" />
+    <Content Include="Image\SanPham\khẩu-trang-k95-1.jpg" />
+    <Content Include="Image\SanPham\khẩu-trang-k95-2.jpg" />
+    <Content Include="Image\SanPham\khẩu-trang-k95-3.jpg" />
+    <Content Include="Image\SanPham\khẩu-trang-unicharm-1.jpg" />
+    <Content Include="Image\SanPham\khẩu-trang-unicharm-2.jpg" />
+    <Content Include="Image\SanPham\khẩu-trang-unicharm-3.jpg" />
+    <Content Include="Image\SanPham\khẩu-trang-y-tế-4-lớp-1.jpg" />
+    <Content Include="Image\SanPham\khẩu-trang-y-tế-4-lớp-2.jpg" />
+    <Content Include="Image\SanPham\khẩu-trang-y-tế-4-lớp-3.jpg" />
+    <Content Include="Image\SanPham\kirkland-calcium-1.jpg" />
+    <Content Include="Image\SanPham\kirkland-calcium-2.jpg" />
+    <Content Include="Image\SanPham\kirkland-calcium-3.jpg" />
+    <Content Include="Image\SanPham\kirkland-fish-oil-1.jpg" />
+    <Content Include="Image\SanPham\kirkland-fish-oil-2.jpg" />
+    <Content Include="Image\SanPham\kirkland-fish-oil-3.jpg" />
+    <Content Include="Image\SanPham\la-roche-posay-anthelios-spf50+-1.jpg" />
+    <Content Include="Image\SanPham\la-roche-posay-anthelios-spf50-1.jpg" />
+    <Content Include="Image\SanPham\la-roche-posay-anthelios-spf50-2.jpg" />
+    <Content Include="Image\SanPham\la-roche-posay-anthelios-spf50-3.jpg" />
+    <Content Include="Image\SanPham\lactacyd-1.jpg" />
+    <Content Include="Image\SanPham\lactacyd-2.jpg" />
+    <Content Include="Image\SanPham\lactacyd-3.jpg" />
+    <Content Include="Image\SanPham\listerine-cool-mint-1.jpg" />
+    <Content Include="Image\SanPham\listerine-cool-mint-2.jpg" />
+    <Content Include="Image\SanPham\listerine-cool-mint-3.jpg" />
+    <Content Include="Image\SanPham\microlife-bp-a2-1.jpg" />
+    <Content Include="Image\SanPham\microlife-bp-a2-2.jpg" />
+    <Content Include="Image\SanPham\microlife-bp-a2-3.jpg" />
+    <Content Include="Image\SanPham\microlife-mt200-1.jpg" />
+    <Content Include="Image\SanPham\microlife-mt200-2.jpg" />
+    <Content Include="Image\SanPham\microlife-mt200-3.jpg" />
+    <Content Include="Image\SanPham\muscletech-nitro-tech-1.jpg" />
+    <Content Include="Image\SanPham\muscletech-nitro-tech-2.jpg" />
+    <Content Include="Image\SanPham\muscletech-nitro-tech-3.jpg" />
+    <Content Include="Image\SanPham\nan-optipro-1.jpg" />
+    <Content Include="Image\SanPham\nan-optipro-2.jpg" />
+    <Content Include="Image\SanPham\nan-optipro-3.jpg" />
+    <Content Include="Image\SanPham\natri-clorid-0.9%25-vĩnh-phúc-1.jpg" />
+    <Content Include="Image\SanPham\natri-clorid-0.9%25-vĩnh-phúc-2.jpg" />
+    <Content Include="Image\SanPham\natri-clorid-0.9%25-vĩnh-phúc-3.jpg" />
+    <Content Include="Image\SanPham\natri-clorid-opc-1.jpg" />
+    <Content Include="Image\SanPham\natri-clorid-opc-2.jpg" />
+    <Content Include="Image\SanPham\natri-clorid-opc-3.jpg" />
+    <Content Include="Image\SanPham\natri-clorid-vinh-phúc-1.jpg" />
+    <Content Include="Image\SanPham\natri-clorid-vinh-phúc-2.jpg" />
+    <Content Include="Image\SanPham\natri-clorid-vinh-phúc-3.jpg" />
+    <Content Include="Image\SanPham\natri-clorid-vĩnh-phúc-1.jpg" />
+    <Content Include="Image\SanPham\natri-clorid-vĩnh-phúc-2.jpg" />
+    <Content Include="Image\SanPham\natri-clorid-vĩnh-phúc-3.jpg" />
+    <Content Include="Image\SanPham\nature-made-fish-oil-1.jpg" />
+    <Content Include="Image\SanPham\nature-made-fish-oil-2.jpg" />
+    <Content Include="Image\SanPham\nature-made-fish-oil-3.jpg" />
+    <Content Include="Image\SanPham\nature-made-prenatal-1.jpg" />
+    <Content Include="Image\SanPham\nature-made-prenatal-2.jpg" />
+    <Content Include="Image\SanPham\nature-made-prenatal-3.jpg" />
+    <Content Include="Image\SanPham\nature-made-vitamin-d3-1.jpg" />
+    <Content Include="Image\SanPham\nature-made-vitamin-d3-2.jpg" />
+    <Content Include="Image\SanPham\nature-made-vitamin-d3-3.jpg" />
+    <Content Include="Image\SanPham\nature-made-zinc-1.jpg" />
+    <Content Include="Image\SanPham\nature-made-zinc-2.jpg" />
+    <Content Include="Image\SanPham\nature-made-zinc-3.jpg" />
+    <Content Include="Image\SanPham\omron-hem-7120-1.jpg" />
+    <Content Include="Image\SanPham\omron-hem-7120-2.jpg" />
+    <Content Include="Image\SanPham\omron-hem-7120-3.jpg" />
+    <Content Include="Image\SanPham\omron-hem-7156-1.jpg" />
+    <Content Include="Image\SanPham\omron-hem-7156-2.jpg" />
+    <Content Include="Image\SanPham\omron-hem-7156-3.jpg" />
+    <Content Include="Image\SanPham\omron-mc-246-1.jpg" />
+    <Content Include="Image\SanPham\omron-mc-246-2.jpg" />
+    <Content Include="Image\SanPham\omron-mc-246-3.jpg" />
+    <Content Include="Image\SanPham\on-call-plus-1.jpg" />
+    <Content Include="Image\SanPham\on-call-plus-2.jpg" />
+    <Content Include="Image\SanPham\on-call-plus-3.jpg" />
+    <Content Include="Image\SanPham\optibac-probiotics-1.jpg" />
+    <Content Include="Image\SanPham\optibac-probiotics-2.jpg" />
+    <Content Include="Image\SanPham\optibac-probiotics-3.jpg" />
+    <Content Include="Image\SanPham\optimum-nutrition-gold-whey-1.jpg" />
+    <Content Include="Image\SanPham\optimum-nutrition-gold-whey-2.jpg" />
+    <Content Include="Image\SanPham\optimum-nutrition-gold-whey-3.jpg" />
+    <Content Include="Image\SanPham\optive-lubricant-1.jpg" />
+    <Content Include="Image\SanPham\optive-lubricant-2.jpg" />
+    <Content Include="Image\SanPham\optive-lubricant-3.jpg" />
+    <Content Include="Image\SanPham\oral-b-mouthwash-1.jpg" />
+    <Content Include="Image\SanPham\oral-b-mouthwash-2.jpg" />
+    <Content Include="Image\SanPham\oral-b-mouthwash-3.jpg" />
+    <Content Include="Image\SanPham\otrivin-nasal-spray-1.jpg" />
+    <Content Include="Image\SanPham\otrivin-nasal-spray-2.jpg" />
+    <Content Include="Image\SanPham\otrivin-nasal-spray-3.jpg" />
+    <Content Include="Image\SanPham\panadol-extra-1.jpg" />
+    <Content Include="Image\SanPham\panadol-extra-2.jpg" />
+    <Content Include="Image\SanPham\panadol-extra-3.jpg" />
+    <Content Include="Image\SanPham\pediasure-1.jpg" />
+    <Content Include="Image\SanPham\pediasure-2.jpg" />
+    <Content Include="Image\SanPham\pediasure-3.jpg" />
+    <Content Include="Image\SanPham\physiodose-1.jpg" />
+    <Content Include="Image\SanPham\physiodose-2.jpg" />
+    <Content Include="Image\SanPham\physiodose-3.jpg" />
+    <Content Include="Image\SanPham\physiomer-spray-1.jpg" />
+    <Content Include="Image\SanPham\physiomer-spray-2.jpg" />
+    <Content Include="Image\SanPham\physiomer-spray-3.jpg" />
+    <Content Include="Image\SanPham\pregnacare-1.jpg" />
+    <Content Include="Image\SanPham\pregnacare-2.jpg" />
+    <Content Include="Image\SanPham\pregnacare-3.jpg" />
+    <Content Include="Image\SanPham\propolinse-nhật-bản-1.jpg" />
+    <Content Include="Image\SanPham\propolinse-nhật-bản-2.jpg" />
+    <Content Include="Image\SanPham\propolinse-nhật-bản-3.jpg" />
+    <Content Include="Image\SanPham\rohto-v-rohto-cool-1.jpg" />
+    <Content Include="Image\SanPham\rohto-v-rohto-cool-2.jpg" />
+    <Content Include="Image\SanPham\rohto-v-rohto-cool-3.jpg" />
+    <Content Include="Image\SanPham\rule-1-r1-protein-1.jpg" />
+    <Content Include="Image\SanPham\rule-1-r1-protein-2.jpg" />
+    <Content Include="Image\SanPham\rule-1-r1-protein-3.jpg" />
+    <Content Include="Image\SanPham\saforelle-1.jpg" />
+    <Content Include="Image\SanPham\saforelle-2.jpg" />
+    <Content Include="Image\SanPham\saforelle-3.jpg" />
+    <Content Include="Image\SanPham\saline-0.9%25-1.jpg" />
+    <Content Include="Image\SanPham\saline-0.9%25-2.jpg" />
+    <Content Include="Image\SanPham\saline-0.9%25-3.jpg" />
+    <Content Include="Image\SanPham\saline-1.jpg" />
+    <Content Include="Image\SanPham\saline-2.jpg" />
+    <Content Include="Image\SanPham\saline-3.jpg" />
+    <Content Include="Image\SanPham\santen-sancoba-1.jpg" />
+    <Content Include="Image\SanPham\santen-sancoba-2.jpg" />
+    <Content Include="Image\SanPham\santen-sancoba-3.jpg" />
+    <Content Include="Image\SanPham\sensodyne-mouthwash-1.jpg" />
+    <Content Include="Image\SanPham\sensodyne-mouthwash-2.jpg" />
+    <Content Include="Image\SanPham\sensodyne-mouthwash-3.jpg" />
+    <Content Include="Image\SanPham\similac-iq-1.jpg" />
+    <Content Include="Image\SanPham\similac-iq-2.jpg" />
+    <Content Include="Image\SanPham\similac-iq-3.jpg" />
+    <Content Include="Image\SanPham\skin-fresh-1.jpg" />
+    <Content Include="Image\SanPham\skin-fresh-2.jpg" />
+    <Content Include="Image\SanPham\skin-fresh-3.jpg" />
+    <Content Include="Image\SanPham\sterimar-nasal-spray-1.jpg" />
+    <Content Include="Image\SanPham\sterimar-nasal-spray-2.jpg" />
+    <Content Include="Image\SanPham\sterimar-nasal-spray-3.jpg" />
+    <Content Include="Image\SanPham\sữa-tắm-a-derma-exomega-1.jpg" />
+    <Content Include="Image\SanPham\sữa-tắm-a-derma-exomega-2.jpg" />
+    <Content Include="Image\SanPham\sữa-tắm-a-derma-exomega-3.jpg" />
+    <Content Include="Image\SanPham\sữa-tắm-cerave-hydrating-1.jpg" />
+    <Content Include="Image\SanPham\sữa-tắm-cerave-hydrating-2.jpg" />
+    <Content Include="Image\SanPham\sữa-tắm-cerave-hydrating-3.jpg" />
+    <Content Include="Image\SanPham\sữa-tắm-dr-herbal-1.jpg" />
+    <Content Include="Image\SanPham\sữa-tắm-dr-herbal-2.jpg" />
+    <Content Include="Image\SanPham\sữa-tắm-dr-herbal-3.jpg" />
+    <Content Include="Image\SanPham\sữa-tắm-eucerin-ph5-1.jpg" />
+    <Content Include="Image\SanPham\sữa-tắm-eucerin-ph5-2.jpg" />
+    <Content Include="Image\SanPham\sữa-tắm-eucerin-ph5-3.jpg" />
+    <Content Include="Image\SanPham\sữa-tắm-lifebuoy-detox-1.jpg" />
+    <Content Include="Image\SanPham\sữa-tắm-lifebuoy-detox-2.jpg" />
+    <Content Include="Image\SanPham\sữa-tắm-lifebuoy-detox-3.jpg" />
+    <Content Include="Image\SanPham\tiffy-dey-1.jpg" />
+    <Content Include="Image\SanPham\tiffy-dey-2.jpg" />
+    <Content Include="Image\SanPham\tiffy-dey-3.jpg" />
+    <Content Include="Image\SanPham\tobradex-eye-drops-1.jpg" />
+    <Content Include="Image\SanPham\tobradex-eye-drops-2.jpg" />
+    <Content Include="Image\SanPham\tobradex-eye-drops-3.jpg" />
+    <Content Include="Image\SanPham\v.rohto-dry-eye-1.jpg" />
+    <Content Include="Image\SanPham\v.rohto-dry-eye-2.jpg" />
+    <Content Include="Image\SanPham\v.rohto-dry-eye-3.jpg" />
+    <Content Include="Image\SanPham\vichy-capital-soleil-1.jpg" />
+    <Content Include="Image\SanPham\vichy-capital-soleil-2.jpg" />
+    <Content Include="Image\SanPham\vichy-capital-soleil-3.jpg" />
+    <Content Include="Image\SanPham\viên-bổ-não-ginkgo-1.jpg" />
+    <Content Include="Image\SanPham\viên-bổ-não-ginkgo-2.jpg" />
+    <Content Include="Image\SanPham\viên-bổ-não-ginkgo-3.jpg" />
+    <Content Include="Image\SanPham\xisat-spray-1.jpg" />
+    <Content Include="Image\SanPham\xisat-spray-2.jpg" />
+    <Content Include="Image\SanPham\xisat-spray-3.jpg" />
+    <Content Include="Image\SanPham\yuwell-710-1.jpg" />
+    <Content Include="Image\SanPham\yuwell-710-2.jpg" />
+    <Content Include="Image\SanPham\yuwell-710-3.jpg" />
+    <Content Include="Image\SanPham\yuwell-ye660b-1.jpg" />
+    <Content Include="Image\SanPham\yuwell-ye660b-2.jpg" />
+    <Content Include="Image\SanPham\yuwell-ye660b-3.jpg" />
+    <Content Include="Image\SanPham\yuwell-yt308-1.jpg" />
+    <Content Include="Image\SanPham\yuwell-yt308-2.jpg" />
+    <Content Include="Image\SanPham\yuwell-yt308-3.jpg" />
+    <Content Include="Image\ThuongHieu\blackmores.png" />
+    <Content Include="Image\ThuongHieu\centrum.png" />
+    <Content Include="Image\ThuongHieu\cerave.png" />
+    <Content Include="Image\ThuongHieu\doppelherz.png" />
+    <Content Include="Image\ThuongHieu\durex.png" />
+    <Content Include="Image\ThuongHieu\kirkland.png" />
+    <Content Include="Image\ThuongHieu\larocheposay.png" />
+    <Content Include="Image\ThuongHieu\naturemade.png" />
+    <Content Include="Scripts\bootstrap.bundle.js" />
+    <Content Include="Scripts\bootstrap.bundle.min.js" />
+    <Content Include="Scripts\bootstrap.esm.js" />
+    <Content Include="Scripts\bootstrap.esm.min.js" />
+    <Content Include="Scripts\bootstrap.js" />
+    <Content Include="Scripts\bootstrap.min.js" />
+    <None Include="Scripts\jquery-3.7.0.intellisense.js" />
+    <Content Include="Scripts\jquery-3.7.0.js" />
+    <Content Include="Scripts\jquery-3.7.0.min.js" />
+    <Content Include="Scripts\jquery-3.7.0.slim.js" />
+    <Content Include="Scripts\jquery-3.7.0.slim.min.js" />
+    <None Include="Scripts\jquery.validate-vsdoc.js" />
+    <Content Include="Scripts\jquery.validate.js" />
+    <Content Include="Scripts\jquery.validate.min.js" />
+    <Content Include="Scripts\jquery.validate.unobtrusive.js" />
+    <Content Include="Scripts\jquery.validate.unobtrusive.min.js" />
+    <Content Include="Scripts\modernizr-2.8.3.js" />
+    <Content Include="Web.config" />
+    <Content Include="Web.Debug.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </Content>
+    <Content Include="Web.Release.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </Content>
+    <Content Include="Views\Web.config" />
+    <Content Include="Views\_ViewStart.cshtml" />
+    <Content Include="Views\Shared\Error.cshtml" />
+    <Content Include="Views\Shared\_Layout.cshtml" />
+    <Content Include="Views\NguoiDungs\DangNhap.cshtml" />
+    <Content Include="Views\NguoiDungs\DangKy.cshtml" />
+    <Content Include="Views\SanPhams\TrangChu.cshtml" />
+    <Content Include="Views\SanPhams\XemChiTiet.cshtml" />
+    <Content Include="Views\GioHangs\ThemGioHang.cshtml" />
+    <Content Include="Views\DonHangs\DonHang.cshtml" />
+    <Content Include="Views\DonHangs\ThanhCong.cshtml" />
+    <Content Include="Views\DonHangs\XemDonHang.cshtml" />
+    <Content Include="Views\SanPhams\XemSanPham.cshtml" />
+    <Content Include="Views\QuanLySanPham\SanPham.cshtml" />
+    <Content Include="Views\QuanLyLoaiSanPham\Index.cshtml" />
+    <Content Include="Views\QuanLyTaiKhoan\Index.cshtml" />
+    <Content Include="Views\QuanLyMaGiamGia\Index.cshtml" />
+    <Content Include="Views\QuanLyMaGiamGia\Create.cshtml" />
+    <Content Include="Views\QuanLyMaGiamGia\Edit.cshtml" />
+    <Content Include="Views\QuanLyThuongHieu\Index.cshtml" />
+    <Content Include="Views\QuanLyThuongHieu\Create.cshtml" />
+    <Content Include="Views\QuanLyThuongHieu\Edit.cshtml" />
+    <Content Include="Views\QuanLyThuongHieu\Delete.cshtml" />
+    <Content Include="Views\QuanLyDonHang\Index.cshtml" />
+    <Content Include="Views\DonHangs\_XacNhanXoa.cshtml" />
+    <Content Include="Views\DonHangs\_DoiDiaChi.cshtml" />
+    <Content Include="Views\QuanLySanPham\_SuaSanPham.cshtml" />
+    <Content Include="Views\QuanLySanPham\_ThemSanPham.cshtml" />
+    <Content Include="Views\QuanLySanPham\_XemSanPham.cshtml" />
+    <Content Include="Views\QuanLySanPham\_XoaSanPham.cshtml" />
+    <Content Include="Views\SanPhams\_LienHe.cshtml" />
+    <Content Include="Views\SanPhams\_MaGiamGia.cshtml" />
+    <Content Include="Views\Shared\_ChatBot.cshtml" />
+    <Content Include="Views\QuanLyDonHang\_XemDonHang.cshtml" />
+    <Content Include="Views\Shared\_ChatBotAdmin.cshtml" />
+    <Content Include="Views\QuanLyLoaiSanPham\_Create.cshtml" />
+    <Content Include="Views\QuanLyLoaiSanPham\_Edit.cshtml" />
+    <Content Include="Views\QuanLyLoaiSanPham\_Delete.cshtml" />
+    <Content Include="Views\SanPhams\_CanhBao.cshtml" />
+    <Content Include="Views\Shared\_ChatRealtime.cshtml" />
+    <Content Include="Views\Admin\ChatAdmin.cshtml" />
+    <Content Include="Views\Shared\_LayoutUser.cshtml" />
+    <Content Include="Views\HoSoSucKhoe\Index.cshtml" />
+    <Content Include="Views\HoSoSucKhoe\Create.cshtml" />
+    <Content Include="Views\HoSoSucKhoe\Edit.cshtml" />
+    <Content Include="Views\HoSoSucKhoe\Delete.cshtml" />
+    <Content Include="Views\QuanLyDonHang\DoiTuongSuDung.cshtml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="App_Data\" />
+    <Folder Include="Views\ChatBot\" />
+    <Folder Include="Views\ChatBot_Admin\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Content\bootstrap.rtl.min.css.map" />
+    <Content Include="Content\bootstrap.rtl.css.map" />
+    <Content Include="Content\bootstrap.min.css.map" />
+    <Content Include="Content\bootstrap.css.map" />
+    <Content Include="Content\bootstrap-utilities.rtl.min.css.map" />
+    <Content Include="Content\bootstrap-utilities.rtl.css.map" />
+    <Content Include="Content\bootstrap-utilities.min.css.map" />
+    <Content Include="Content\bootstrap-utilities.css.map" />
+    <Content Include="Content\bootstrap-reboot.rtl.min.css.map" />
+    <Content Include="Content\bootstrap-reboot.rtl.css.map" />
+    <Content Include="Content\bootstrap-reboot.min.css.map" />
+    <Content Include="Content\bootstrap-reboot.css.map" />
+    <Content Include="Content\bootstrap-grid.rtl.min.css.map" />
+    <Content Include="Content\bootstrap-grid.rtl.css.map" />
+    <Content Include="Content\bootstrap-grid.min.css.map" />
+    <Content Include="Content\bootstrap-grid.css.map" />
+    <None Include="packages.config" />
+    <Content Include="Scripts\bootstrap.min.js.map" />
+    <Content Include="Scripts\bootstrap.js.map" />
+    <Content Include="Scripts\bootstrap.esm.min.js.map" />
+    <Content Include="Scripts\bootstrap.esm.js.map" />
+    <Content Include="Scripts\bootstrap.bundle.min.js.map" />
+    <Content Include="Scripts\bootstrap.bundle.js.map" />
+    <Content Include="Scripts\jquery-3.7.0.slim.min.map" />
+    <Content Include="Scripts\jquery-3.7.0.min.map" />
+  </ItemGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+  </PropertyGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v10.0\WebApplications\Microsoft.WebApplication.targets" Condition="false" />
+  <Target Name="MvcBuildViews" AfterTargets="AfterBuild" Condition="'$(MvcBuildViews)'=='true'">
+    <AspNetCompiler VirtualPath="temp" PhysicalPath="$(WebProjectOutputDir)" />
+  </Target>
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
+        <WebProjectProperties>
+          <UseIIS>True</UseIIS>
+          <AutoAssignPort>True</AutoAssignPort>
+          <DevelopmentServerPort>51328</DevelopmentServerPort>
+          <DevelopmentServerVPath>/</DevelopmentServerVPath>
+          <IISUrl>https://localhost:44319/</IISUrl>
+          <NTLMAuthentication>False</NTLMAuthentication>
+          <UseCustomServer>False</UseCustomServer>
+          <CustomServerUrl>
+          </CustomServerUrl>
+          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
+        </WebProjectProperties>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props'))" />
+    <Error Condition="!Exists('..\packages\EntityFramework.6.5.1\build\EntityFramework.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\EntityFramework.6.5.1\build\EntityFramework.props'))" />
+    <Error Condition="!Exists('..\packages\EntityFramework.6.5.1\build\EntityFramework.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\EntityFramework.6.5.1\build\EntityFramework.targets'))" />
+  </Target>
+  <Import Project="..\packages\EntityFramework.6.5.1\build\EntityFramework.targets" Condition="Exists('..\packages\EntityFramework.6.5.1\build\EntityFramework.targets')" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it.
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target> -->
+</Project>

@@ -1,0 +1,33 @@
+﻿@model NhaThuocBaoAn.Models.ThuongHieu
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h3>Ban co chac muon xoa thuong hieu nay?</h3>
+
+<table>
+    <tr>
+        <th>Logo</th>
+        <th>Ten thuong hieu</th>
+    </tr>
+    <tr>
+        <td>
+            @if (!string.IsNullOrEmpty(Model.loGo))
+            {
+                <img src="/Image/ThuongHieu/@Model.loGo" width="80" height="80" />
+            }
+            else
+            {
+                <span>Chua co anh</span>
+            }
+        </td>
+        <td>@Model.tenThuongHieu</td>
+    </tr>
+</table>
+
+@using (Html.BeginForm("Delete", "QuanLyThuongHieu", FormMethod.Post))
+{
+    <input type="hidden" name="id" value="@Model.id" />
+    <button type="submit" name="option" value="xoa">Xoa</button>
+    <button type="submit" name="option" value="huy">Huy</button>
+}
